@@ -22,6 +22,32 @@ also reply to messages. Emails are never sent from a demo: they land in its own 
 private, limited (five new demos per address an hour, 200 alive at once, 60 actions a minute) and gone,
 money and audit trail included, after 24 hours.
 
+## Design
+
+The brand follows its name: a deal made in clear steps. Deep green for trust, a cream page, and amber
+for the one thing a visitor must read at a glance, money held in escrow.
+
+| Landing page                                                                                                                                    | A contract                                                                                                                          |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| ![Landing page: the headline next to an example contract in three milestones, released, held and awaiting a deposit](docs/screenshots/home.png) | ![A contract: totals, then its milestones on a timeline whose markers say where each one's money is](docs/screenshots/contract.png) |
+
+- **Symbol**: two rounded pieces, the client and the freelancer, fitting together around a small square,
+  the agreement. One colour, so it stands alone as the favicon. The SVG is in [`docs/brand`](docs/brand).
+- **Colour**: deep green `#145B4A` for actions, links and the demo band; cream `#F7F5EF` for the page,
+  white for cards and messages, soft green `#E8F1EC` for highlights; amber `#F2B36B` for money in escrow,
+  always with dark text; `#172C25` for text and warm grey `#DEDCD2` for dividers.
+- **Money states**: every milestone says where its money is, in words and in colour: green _Liberado_,
+  amber _Em custódia_, grey _Aguardando depósito_. The landing page's example contract and the contract
+  page use the same badges and timeline markers.
+- **Type**: Bricolage Grotesque for headings and the wordmark, DM Sans for everything people read and
+  fill in, tabular figures wherever amounts line up.
+- **Contrast is a test**: [`theme-contrast.test.ts`](apps/web/src/theme-contrast.test.ts) reads the tokens
+  from the stylesheet and requires WCAG AA (4.5:1) for every text pair, and 3:1 for form field borders.
+  That's why fields use a darker border (`#878A81`) than the `#DEDCD2` dividers.
+- **Words**: interface text says what just happened or what comes next ("Proposta enviada", "Revise a
+  entrega", reviews that appear once both sides have written theirs), and the server's state is told in
+  terms of the demo, next to the buttons it affects.
+
 ## What works
 
 - **Accounts.** Sign up, confirm the address by email, sign in and out, reset a forgotten password.
