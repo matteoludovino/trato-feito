@@ -1,5 +1,5 @@
 import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
-import { REVIEW_WINDOW_DAYS, type ContractReviews, type Page, type ReviewView } from "@lance/shared";
+import { REVIEW_WINDOW_DAYS, type ContractReviews, type Page, type ReviewView } from "@trato-feito/shared";
 import type { AuthUser } from "../auth/auth-user.ts";
 import { uuidv7 } from "../common/ids.ts";
 import { isUniqueViolation, transaction } from "../common/transactions.ts";

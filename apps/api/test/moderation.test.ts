@@ -1,5 +1,11 @@
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import type { AuditEntryView, DisputeView, ProjectResults, ReportDetail, ReportView } from "@lance/shared";
+import type {
+  AuditEntryView,
+  DisputeView,
+  ProjectResults,
+  ReportDetail,
+  ReportView,
+} from "@trato-feito/shared";
 import { PrismaService } from "../src/prisma/prisma.service.ts";
 import { Sandboxes } from "../src/sandbox/sandboxes.service.ts";
 import { FakeClock } from "../src/time/clock.ts";

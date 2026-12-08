@@ -1,5 +1,5 @@
 import { Injectable, Logger, type OnModuleInit } from "@nestjs/common";
-import { proposalInput } from "@lance/shared";
+import { proposalInput } from "@trato-feito/shared";
 import { Conversations } from "../messaging/conversations.service.ts";
 import { Proposals } from "../marketplace/proposals.service.ts";
 import { OutboxService } from "../outbox/outbox.service.ts";

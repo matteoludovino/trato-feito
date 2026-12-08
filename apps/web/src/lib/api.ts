@@ -1,4 +1,4 @@
-import type { ApiError } from "@lance/shared";
+import type { ApiError } from "@trato-feito/shared";
 
 export class ApiFailure extends Error {
   constructor(

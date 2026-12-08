@@ -1,12 +1,12 @@
 # Build context: the repository root (the server bundles code from packages/shared).
-#   docker build -f apps/api/Dockerfile -t lance-api .
+#   docker build -f apps/api/Dockerfile -t trato-feito-api .
 
 FROM node:22-alpine AS build
 WORKDIR /repo
 COPY package.json package-lock.json ./
 COPY packages/shared/package.json packages/shared/
 COPY apps/api/package.json apps/api/
-RUN npm ci --workspace @lance/api --include-workspace-root=false --ignore-scripts
+RUN npm ci --workspace @trato-feito/api --include-workspace-root=false --ignore-scripts
 COPY tsconfig.base.json ./
 COPY packages/shared packages/shared
 COPY apps/api apps/api
@@ -21,7 +21,7 @@ COPY apps/api/package.json apps/api/
 # Runtime packages only. Prisma's CLI stays: the container applies pending migrations before it starts.
 # Our own postinstall (prisma generate) is skipped, but Prisma's must run: it fetches the schema engine
 # that `migrate deploy` uses.
-RUN npm ci --workspace @lance/api --include-workspace-root=false --omit=dev --ignore-scripts \
+RUN npm ci --workspace @trato-feito/api --include-workspace-root=false --omit=dev --ignore-scripts \
   && npm rebuild @prisma/engines prisma \
   && mkdir -p apps/api/node_modules \
   && npm cache clean --force

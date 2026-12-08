@@ -1,4 +1,4 @@
-import type { MyProposal, ProjectDetail, ProjectSummary, ProposalView } from "@lance/shared";
+import type { MyProposal, ProjectDetail, ProjectSummary, ProposalView } from "@trato-feito/shared";
 import type { Prisma } from "../generated/prisma/client.ts";
 
 /** What every project query loads to build a summary. */

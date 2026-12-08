@@ -4,7 +4,7 @@ import {
   skillLabel,
   type ProjectDetail,
   type ProposalView,
-} from "@lance/shared";
+} from "@trato-feito/shared";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ReportButton } from "@/components/report-button";

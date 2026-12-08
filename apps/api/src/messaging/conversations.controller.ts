@@ -6,7 +6,7 @@ import {
   type ConversationSummary,
   type ConversationView,
   type SentMessage,
-} from "@lance/shared";
+} from "@trato-feito/shared";
 import { z } from "zod";
 import { CurrentUser, type AuthUser } from "../auth/auth-user.ts";
 import { uuidParam } from "../common/params.ts";

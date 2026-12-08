@@ -1,4 +1,4 @@
-import { CATEGORIES, categoryLabel, skillLabel, type Facet } from "@lance/shared";
+import { CATEGORIES, categoryLabel, skillLabel, type Facet } from "@trato-feito/shared";
 import Link from "next/link";
 import type { ReactNode } from "react";
 

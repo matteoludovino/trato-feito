@@ -1,4 +1,4 @@
-import { formatBRL } from "@lance/shared";
+import { formatBRL } from "@trato-feito/shared";
 
 /** "R$ 4.000" for whole reais, "R$ 4.000,50" otherwise. */
 export function money(cents: number): string {

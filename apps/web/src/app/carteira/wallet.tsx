@@ -1,6 +1,6 @@
 "use client";
 
-import type { WalletView } from "@lance/shared";
+import type { WalletView } from "@trato-feito/shared";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { RequireSession } from "@/components/require-session";

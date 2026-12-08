@@ -1,6 +1,6 @@
 "use client";
 
-import { EMAIL_CATEGORY_LABELS, unsubscribeCategory } from "@lance/shared";
+import { EMAIL_CATEGORY_LABELS, unsubscribeCategory } from "@trato-feito/shared";
 import { useEffect, useRef, useState } from "react";
 import { AuthCard, TextLink } from "@/components/auth-card";
 import { Button } from "@/components/ui/button";

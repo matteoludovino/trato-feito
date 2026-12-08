@@ -30,7 +30,7 @@ const schema = z
     WEB_URL: z.url().default("http://localhost:3030"),
     /** Where email goes (smtp://localhost:1025 is Mailpit). Unset: emails are only kept in the database. */
     SMTP_URL: z.url().optional(),
-    MAIL_FROM: z.string().default("Lance <nao-responda@lance.local>"),
+    MAIL_FROM: z.string().default("Trato Feito <nao-responda@tratofeito.local>"),
     /** The platform's fee, in basis points of each milestone (1000 = 10%). Copied into every new contract. */
     PLATFORM_FEE_BPS: z.coerce.number().int().min(0).max(10_000).default(1000),
     /** How long a delivery waits for the client before it's paid on its own. Copied into every new contract. */

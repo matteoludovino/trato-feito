@@ -4,7 +4,7 @@ import { uuidv7 } from "../common/ids.ts";
 import { ENV, type Env } from "../env.ts";
 import { PrismaService } from "../prisma/prisma.service.ts";
 import { Clock } from "../time/clock.ts";
-import { EMAIL_CATEGORY_LABELS } from "@lance/shared";
+import { EMAIL_CATEGORY_LABELS } from "@trato-feito/shared";
 import { categoryOf } from "./categories.ts";
 import { withUnsubscribe, type Email } from "./templates.ts";
 import { UnsubscribeTokens } from "./unsubscribe.ts";

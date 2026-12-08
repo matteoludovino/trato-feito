@@ -1,4 +1,4 @@
-import type { ReviewView } from "@lance/shared";
+import type { ReviewView } from "@trato-feito/shared";
 import Link from "next/link";
 import { ago } from "@/lib/format";
 import { ReportButton } from "./report-button";

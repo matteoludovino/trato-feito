@@ -7,7 +7,7 @@ import {
   type ModerationAction,
   type ReportDetail,
   type ReportView,
-} from "@lance/shared";
+} from "@trato-feito/shared";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useState } from "react";

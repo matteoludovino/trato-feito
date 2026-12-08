@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import type { ConversationSummary, ServerEvent } from "@lance/shared";
+import type { ConversationSummary, ServerEvent } from "@trato-feito/shared";
 import { randomUUID } from "node:crypto";
 import { WebSocket } from "ws";
 import { PrismaService } from "../src/prisma/prisma.service.ts";

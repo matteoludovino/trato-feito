@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Param, Post, Query } from "@nestjs/common";
-import { reviewInput, type ContractReviews, type Page, type ReviewView } from "@lance/shared";
+import { reviewInput, type ContractReviews, type Page, type ReviewView } from "@trato-feito/shared";
 import { z } from "zod";
 import { CurrentUser, Public, Viewer, type AuthUser } from "../auth/auth-user.ts";
 import { uuidParam } from "../common/params.ts";

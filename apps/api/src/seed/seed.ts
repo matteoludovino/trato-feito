@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { clientProfileInput, freelancerProfileInput, projectInput } from "@lance/shared";
+import { clientProfileInput, freelancerProfileInput, projectInput } from "@trato-feito/shared";
 import type { PrismaClient } from "../generated/prisma/client.ts";
 import { SEED_CLIENTS, SEED_FREELANCERS } from "./people.ts";
 import { SEED_PROJECTS } from "./projects.ts";
@@ -7,7 +7,7 @@ import { SEED_REVIEWS } from "./reviews.ts";
 
 /** A stable id per seeded person, so seeding again updates instead of duplicating. */
 export function seedId(key: string): string {
-  const hex = createHash("sha256").update(`lance-seed:${key}`).digest("hex");
+  const hex = createHash("sha256").update(`trato-feito-seed:${key}`).digest("hex");
   // UUID version 8 ("custom"), RFC 9562 variant.
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-8${hex.slice(13, 16)}-${((parseInt(hex[16]!, 16) & 0x3) | 0x8).toString(16)}${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
 }
@@ -21,7 +21,7 @@ export async function seedMarketplace(
   for (const [index, person] of [...SEED_FREELANCERS, ...SEED_CLIENTS].entries()) {
     const id = seedId(person.key);
     const user = {
-      email: `${person.key}@seed.lance.invalid`,
+      email: `${person.key}@seed.tratofeito.invalid`,
       name: person.name,
       emailVerifiedAt: JOINED,
       sandboxId: null,

@@ -6,7 +6,7 @@ import type {
   ProjectResults,
   ProjectSummary,
   ProposalView,
-} from "@lance/shared";
+} from "@trato-feito/shared";
 import { reconcile } from "../src/ledger/reconciliation.ts";
 import { PrismaService } from "../src/prisma/prisma.service.ts";
 import { seedMarketplace } from "../src/seed/seed.ts";

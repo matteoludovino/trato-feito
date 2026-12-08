@@ -1,4 +1,4 @@
-import type { ProjectInput } from "@lance/shared";
+import type { ProjectInput } from "@trato-feito/shared";
 
 /** Open projects from the seeded clients (fictional). `daysAgo` places them in the recent past. */
 export interface SeedProject {

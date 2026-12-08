@@ -5,7 +5,7 @@ import {
   unsubscribeInput,
   type EmailCategory,
   type EmailPreferences,
-} from "@lance/shared";
+} from "@trato-feito/shared";
 import type { z } from "zod";
 import { AnyOrigin, CurrentUser, Public, type AuthUser } from "../auth/auth-user.ts";
 import { ZodPipe } from "../common/zod.pipe.ts";

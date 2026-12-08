@@ -52,10 +52,10 @@ test("two people talk live: typing, delivery without reloading, read receipts, t
 
   // Before a contract, contact details get a warning while typing (and are still delivered).
   await composer(freelancer).fill("Me chama no zap (11) 91234-5678");
-  await expect(freelancer.getByText("fora do Lance não há custódia")).toBeVisible();
+  await expect(freelancer.getByText("fora do Trato Feito não há custódia")).toBeVisible();
   await composer(freelancer).press("Enter");
   await expect(messages(client)).toContainText("(11) 91234-5678");
-  await expect(freelancer.getByText("fora do Lance não há custódia")).toBeVisible();
+  await expect(freelancer.getByText("fora do Trato Feito não há custódia")).toBeVisible();
 
   // Unread count in the other tab's header, cleared by opening the conversation.
   await client.goto("/painel");

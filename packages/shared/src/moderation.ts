@@ -12,7 +12,7 @@ export const REPORT_REASON_LABELS: Record<ReportReason, string> = {
   spam: "Spam ou propaganda",
   fraud: "Golpe ou fraude",
   offensive: "Conteúdo ofensivo ou assédio",
-  off_platform: "Contato ou pagamento fora do Lance",
+  off_platform: "Contato ou pagamento fora do Trato Feito",
   other: "Outro motivo",
 };
 

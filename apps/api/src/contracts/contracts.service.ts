@@ -8,7 +8,7 @@ import {
   type MilestoneStatus,
   type MilestoneView,
   type WalletView,
-} from "@lance/shared";
+} from "@trato-feito/shared";
 import type { AuthUser } from "../auth/auth-user.ts";
 import type { Prisma } from "../generated/prisma/client.ts";
 import { Ledger, splitFee } from "../ledger/ledger.service.ts";

@@ -1,6 +1,6 @@
 "use client";
 
-import type { ProjectDetail, ProposalView } from "@lance/shared";
+import type { ProjectDetail, ProposalView } from "@trato-feito/shared";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";

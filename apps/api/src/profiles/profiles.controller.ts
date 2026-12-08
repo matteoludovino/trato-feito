@@ -9,7 +9,7 @@ import {
   type Me,
   type PublicClient,
   type PublicFreelancer,
-} from "@lance/shared";
+} from "@trato-feito/shared";
 import type { z } from "zod";
 import { CurrentUser, Public, Viewer, type AuthUser } from "../auth/auth-user.ts";
 import { uuidParam } from "../common/params.ts";

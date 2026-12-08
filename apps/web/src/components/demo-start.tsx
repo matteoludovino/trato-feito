@@ -1,6 +1,6 @@
 "use client";
 
-import { DEMO_PERSONAS, DEMO_PERSONA_LABELS } from "@lance/shared";
+import { DEMO_PERSONAS, DEMO_PERSONA_LABELS } from "@trato-feito/shared";
 import { useEnterDemo } from "@/lib/demo";
 import { Notice } from "./ui/notice";
 

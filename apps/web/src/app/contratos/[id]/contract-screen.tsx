@@ -6,7 +6,7 @@ import {
   type ContractView,
   type MilestoneActionResult,
   type MilestoneView,
-} from "@lance/shared";
+} from "@trato-feito/shared";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
@@ -97,7 +97,7 @@ function Contract({ id }: { id: string }) {
       <Notice tone="info">
         Pagamento simulado: nenhum cartão é cobrado. O depósito de cada etapa fica em custódia e só vai para o
         freelancer quando o cliente aprova a entrega, ou sozinho{" "}
-        {plural(Math.round(contract.autoReleaseHours / 24), "dia", "dias")} depois dela. O Lance retém{" "}
+        {plural(Math.round(contract.autoReleaseHours / 24), "dia", "dias")} depois dela. O Trato Feito retém{" "}
         {contract.feeBps / 100}% de cada etapa paga.
       </Notice>
 
@@ -254,7 +254,7 @@ function Milestone({ contract, milestone }: { contract: ContractView; milestone:
   const confirmCopy: Record<Confirm, { title: string; body: ReactNode; action: string; go: () => void }> = {
     fund: {
       title: `Depositar ${money(milestone.amountCents)}?`,
-      body: "O valor fica em custódia no Lance: o freelancer começa a etapa sabendo que o dinheiro existe, e só recebe quando você aprovar a entrega. (Simulado: nenhum cartão é cobrado.)",
+      body: "O valor fica em custódia no Trato Feito: o freelancer começa a etapa sabendo que o dinheiro existe, e só recebe quando você aprovar a entrega. (Simulado: nenhum cartão é cobrado.)",
       action: "Depositar",
       go: () => run(`${base}/fund`, undefined, retryKey),
     },
@@ -303,7 +303,7 @@ function Milestone({ contract, milestone }: { contract: ContractView; milestone:
     dispute: {
       title: "Abrir uma disputa",
       label: "O que aconteceu",
-      hint: "A equipe do Lance analisa e decide: pagar o freelancer ou reembolsar o cliente. O prazo automático para.",
+      hint: "A equipe do Trato Feito analisa e decide: pagar o freelancer ou reembolsar o cliente. O prazo automático para.",
       action: "Abrir disputa",
     },
   };

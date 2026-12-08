@@ -1,6 +1,6 @@
 "use client";
 
-import type { DemoPersona, Me } from "@lance/shared";
+import type { DemoPersona, Me } from "@trato-feito/shared";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { api, ApiFailure } from "./api";

@@ -1,5 +1,5 @@
 import { Inject, Injectable, type OnModuleInit } from "@nestjs/common";
-import { formatBRL } from "@lance/shared";
+import { formatBRL } from "@trato-feito/shared";
 import { ENV, type Env } from "../env.ts";
 import { Mailer } from "../mail/mailer.service.ts";
 import { proposalAccepted, proposalDeclined, proposalReceived } from "../mail/templates.ts";

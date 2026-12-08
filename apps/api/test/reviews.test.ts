@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import type { ContractReviews, Page, PublicFreelancer, ReviewView } from "@lance/shared";
+import type { ContractReviews, Page, PublicFreelancer, ReviewView } from "@trato-feito/shared";
 import { PrismaService } from "../src/prisma/prisma.service.ts";
 import { Sandboxes } from "../src/sandbox/sandboxes.service.ts";
 import { Scheduler } from "../src/scheduler/scheduler.service.ts";

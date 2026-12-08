@@ -1,6 +1,6 @@
 "use client";
 
-import type { DemoEmail } from "@lance/shared";
+import type { DemoEmail } from "@trato-feito/shared";
 import { useQuery } from "@tanstack/react-query";
 import { Fragment } from "react";
 import { RequireSession } from "@/components/require-session";

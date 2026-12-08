@@ -5,7 +5,7 @@ import {
   type ConversationView,
   type MessageView,
   type SentMessage,
-} from "@lance/shared";
+} from "@trato-feito/shared";
 import type { AuthUser } from "../auth/auth-user.ts";
 import { uuidv7 } from "../common/ids.ts";
 import { isUniqueViolation, transaction } from "../common/transactions.ts";

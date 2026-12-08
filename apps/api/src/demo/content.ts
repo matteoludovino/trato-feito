@@ -1,4 +1,4 @@
-import type { ProjectInput, ProposalInput } from "@lance/shared";
+import type { ProjectInput, ProposalInput } from "@trato-feito/shared";
 
 /** The three people of every demo: one sandbox, one of them signed in at a time. */
 export const PERSONAS = {
@@ -87,7 +87,7 @@ export function botProposal(
 
 /** What a seeded person answers in a demo conversation, in order; then they stop. */
 export const BOT_REPLIES = [
-  "Oi! Obrigado pela mensagem. Se fizer sentido, aceite a proposta: o valor de cada etapa fica guardado no Lance e só é liberado quando você aprovar a entrega.",
+  "Oi! Obrigado pela mensagem. Se fizer sentido, aceite a proposta: o valor de cada etapa fica guardado no Trato Feito e só é liberado quando você aprovar a entrega.",
   "Consigo ajustar prazo e etapas, sim. Me diga o que é mais importante para você que eu reorganizo a proposta.",
   "Combinado! (Esta é uma conversa de demonstração: as pessoas da vitrine respondem só algumas vezes.)",
 ];

@@ -1,6 +1,6 @@
 "use client";
 
-import { formatBRL, parseBRL } from "@lance/shared";
+import { formatBRL, parseBRL } from "@trato-feito/shared";
 import type { ComponentProps } from "react";
 import { TextField } from "./ui/field";
 

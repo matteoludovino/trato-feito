@@ -1,4 +1,4 @@
-// Bundles the API into dist/main.js. Workspace code (@lance/shared, the generated Prisma client) is inlined;
+// Bundles the API into dist/main.js. Workspace code (@trato-feito/shared, the generated Prisma client) is inlined;
 // installed packages stay external and load from node_modules. SWC compiles the TypeScript so the
 // decorator metadata NestJS injects by is emitted (esbuild alone doesn't emit it).
 // `node build.mjs --watch` rebuilds on change and restarts the API.
@@ -9,7 +9,7 @@ import swc from "unplugin-swc";
 
 const watch = process.argv.includes("--watch");
 const { dependencies } = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
-const external = Object.keys(dependencies).filter((name) => !name.startsWith("@lance/"));
+const external = Object.keys(dependencies).filter((name) => !name.startsWith("@trato-feito/"));
 
 const ctx = await context({
   entryPoints: ["src/main.ts"],

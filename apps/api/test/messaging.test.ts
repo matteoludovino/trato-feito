@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import type { ConversationSummary, ConversationView, SentMessage } from "@lance/shared";
+import type { ConversationSummary, ConversationView, SentMessage } from "@trato-feito/shared";
 import { randomUUID } from "node:crypto";
 import { PrismaService } from "../src/prisma/prisma.service.ts";
 import { Sandboxes } from "../src/sandbox/sandboxes.service.ts";

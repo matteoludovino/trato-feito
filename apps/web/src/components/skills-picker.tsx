@@ -1,6 +1,6 @@
 "use client";
 
-import { CATEGORIES, SKILLS } from "@lance/shared";
+import { CATEGORIES, SKILLS } from "@trato-feito/shared";
 
 /** Skills from the catalog as toggle chips, the chosen category's group first. */
 export function SkillsPicker({

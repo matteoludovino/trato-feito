@@ -1,4 +1,4 @@
-import { FREELANCER_SORT_LABELS, freelancerFilters, type FreelancerResults } from "@lance/shared";
+import { FREELANCER_SORT_LABELS, freelancerFilters, type FreelancerResults } from "@trato-feito/shared";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { FreelancerCard } from "@/components/freelancer-card";

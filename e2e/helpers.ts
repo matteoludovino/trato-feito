@@ -86,11 +86,11 @@ export async function call(page: Page, method: "POST" | "PUT", path: string, dat
 }
 
 const E2E_DATABASE_URL =
-  process.env["E2E_DATABASE_URL"] ?? "postgresql://lance:lance@localhost:5439/lance_e2e";
+  process.env["E2E_DATABASE_URL"] ?? "postgresql://tratofeito:tratofeito@localhost:5439/tratofeito_e2e";
 
 /** Makes an account an admin the only way there is: the command line, with database access. */
 export function grantAdmin(email: string): void {
-  execFileSync("npm", ["run", "admin:grant", "-w", "@lance/api", "--", email], {
+  execFileSync("npm", ["run", "admin:grant", "-w", "@trato-feito/api", "--", email], {
     env: { ...process.env, DATABASE_URL: E2E_DATABASE_URL },
     stdio: "pipe",
   });

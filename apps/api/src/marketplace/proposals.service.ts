@@ -1,5 +1,5 @@
 import { ConflictException, ForbiddenException, Inject, Injectable, NotFoundException } from "@nestjs/common";
-import { proposalPrice, type MyProposal, type ProposalInput, type ProposalView } from "@lance/shared";
+import { proposalPrice, type MyProposal, type ProposalInput, type ProposalView } from "@trato-feito/shared";
 import type { AuthUser } from "../auth/auth-user.ts";
 import { uuidv7 } from "../common/ids.ts";
 import { expectChanged, isUniqueViolation, transaction } from "../common/transactions.ts";

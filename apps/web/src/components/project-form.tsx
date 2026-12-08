@@ -1,6 +1,6 @@
 "use client";
 
-import { CATEGORIES, projectInput, type ProjectDetail, type ProjectInput } from "@lance/shared";
+import { CATEGORIES, projectInput, type ProjectDetail, type ProjectInput } from "@trato-feito/shared";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { api, ApiFailure } from "@/lib/api";

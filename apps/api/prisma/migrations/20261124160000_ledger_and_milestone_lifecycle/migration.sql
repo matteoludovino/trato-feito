@@ -178,10 +178,10 @@ CREATE CONSTRAINT TRIGGER "ledger_transactions_balanced" AFTER INSERT ON "ledger
   DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION ledger_check_new_transaction();
 
 -- Append-only: what was booked stays booked. The one exception is removing a demo sandbox (whole,
--- balanced transactions), which sets lance.ledger_purge for its own transaction.
+-- balanced transactions), which sets trato_feito.ledger_purge for its own transaction.
 CREATE FUNCTION ledger_append_only() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-  IF TG_OP IN ('DELETE', 'TRUNCATE') AND current_setting('lance.ledger_purge', true) = 'on' THEN
+  IF TG_OP IN ('DELETE', 'TRUNCATE') AND current_setting('trato_feito.ledger_purge', true) = 'on' THEN
     RETURN OLD;
   END IF;
   RAISE EXCEPTION 'the ledger is append-only (% on %)', TG_OP, TG_TABLE_NAME USING ERRCODE = '42501';

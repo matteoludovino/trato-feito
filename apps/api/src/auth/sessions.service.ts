@@ -9,7 +9,7 @@ import { PrismaService } from "../prisma/prisma.service.ts";
 import { Clock } from "../time/clock.ts";
 import type { AuthUser } from "./auth-user.ts";
 
-export const SESSION_COOKIE = "lance_session";
+export const SESSION_COOKIE = "trato_feito_session";
 const DAY = 24 * 60 * 60 * 1000;
 const LIFETIME_MS = 30 * DAY;
 /** A session used with less than this left is extended to the full lifetime again. */

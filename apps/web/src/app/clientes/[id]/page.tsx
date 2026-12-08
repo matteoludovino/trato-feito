@@ -1,4 +1,4 @@
-import type { Page, PublicClient, ReviewView } from "@lance/shared";
+import type { Page, PublicClient, ReviewView } from "@trato-feito/shared";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";

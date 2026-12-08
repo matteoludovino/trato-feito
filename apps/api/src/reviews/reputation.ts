@@ -1,4 +1,4 @@
-import { REVIEW_WINDOW_DAYS, type Reputation } from "@lance/shared";
+import { REVIEW_WINDOW_DAYS, type Reputation } from "@trato-feito/shared";
 import { Prisma, type ReviewRole } from "../generated/prisma/client.ts";
 import type { PrismaService } from "../prisma/prisma.service.ts";
 

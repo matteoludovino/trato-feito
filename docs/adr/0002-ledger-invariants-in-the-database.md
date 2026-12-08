@@ -14,7 +14,7 @@ it is approved, refunded or released, the platform fee is exact, and no bug may 
 - The database enforces, independently of the application:
   - entries of a transaction add up to zero (deferred constraint trigger, checked at commit);
   - entries and transactions are append-only (UPDATE/DELETE/TRUNCATE raise, except under
-    `lance.ledger_purge`, used only to remove a whole demo sandbox);
+    `trato_feito.ledger_purge`, used only to remove a whole demo sandbox);
   - cached balances are kept by trigger, and no account but the outside world goes negative;
   - a transaction never crosses sandboxes;
   - `UNIQUE (milestoneId, kind)`: at most one fund, one release and one refund per milestone.

@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Post, Req, Res } from "@nestjs/common";
-import { demoInput, type DemoEmail, type Me } from "@lance/shared";
+import { demoInput, type DemoEmail, type Me } from "@trato-feito/shared";
 import type { FastifyReply, FastifyRequest } from "fastify";
 import type { z } from "zod";
 import { CurrentUser, Public, Viewer, type AuthUser } from "../auth/auth-user.ts";

@@ -76,8 +76,8 @@ export class Sandboxes implements OnModuleInit {
    */
   async remove(id: string): Promise<void> {
     await transaction(this.db, async (tx) => {
-      await tx.$executeRaw`SELECT set_config('lance.ledger_purge', 'on', true)`;
-      await tx.$executeRaw`SELECT set_config('lance.purge', 'on', true)`;
+      await tx.$executeRaw`SELECT set_config('trato_feito.ledger_purge', 'on', true)`;
+      await tx.$executeRaw`SELECT set_config('trato_feito.purge', 'on', true)`;
       await tx.$executeRaw`DELETE FROM ledger_entries WHERE "transactionId" IN
         (SELECT id FROM ledger_transactions WHERE "sandboxId" = ${id}::uuid)`;
       await tx.$executeRaw`DELETE FROM ledger_transactions WHERE "sandboxId" = ${id}::uuid`;

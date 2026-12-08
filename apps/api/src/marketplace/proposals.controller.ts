@@ -1,5 +1,5 @@
 import { Body, Controller, HttpCode, Param, Post, Put } from "@nestjs/common";
-import { acceptInput, proposalInput, type ProposalView } from "@lance/shared";
+import { acceptInput, proposalInput, type ProposalView } from "@trato-feito/shared";
 import type { z } from "zod";
 import { CurrentUser, type AuthUser } from "../auth/auth-user.ts";
 import { uuidParam } from "../common/params.ts";

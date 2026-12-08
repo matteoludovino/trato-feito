@@ -12,10 +12,10 @@ export type ServerResult<T> = { status: "ok"; data: T } | { status: "not_found" 
  * free instance gets an honest "waking up" page instead of a hanging one.
  */
 export async function serverGet<T>(path: string): Promise<ServerResult<T>> {
-  const session = (await cookies()).get("lance_session")?.value;
+  const session = (await cookies()).get("trato_feito_session")?.value;
   try {
     const response = await fetch(`${API_ORIGIN}/api${path}`, {
-      headers: session ? { cookie: `lance_session=${session}` } : {},
+      headers: session ? { cookie: `trato_feito_session=${session}` } : {},
       cache: "no-store",
       signal: AbortSignal.timeout(8000),
     });

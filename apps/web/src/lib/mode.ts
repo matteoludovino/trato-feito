@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 /** Which side of the marketplace the interface shows. Only a view: the API checks ownership itself. */
 export type Mode = "client" | "freelancer";
 
-const KEY = "lance:mode";
+const KEY = "trato-feito:mode";
 const listeners = new Set<() => void>();
 
 function read(): Mode {

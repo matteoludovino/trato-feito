@@ -6,7 +6,7 @@ import {
   HttpStatus,
   Logger,
 } from "@nestjs/common";
-import type { ApiError } from "@lance/shared";
+import type { ApiError } from "@trato-feito/shared";
 import type { FastifyReply } from "fastify";
 
 const DEFAULT_MESSAGES: Record<number, [string, string]> = {

@@ -1,10 +1,10 @@
-import { formatBRL } from "@lance/shared";
+import { formatBRL } from "@trato-feito/shared";
 import type { ReactNode } from "react";
 
 const months = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" });
 
 export function memberSince(iso: string): string {
-  return `No Lance desde ${months.format(new Date(iso))}`;
+  return `No Trato Feito desde ${months.format(new Date(iso))}`;
 }
 
 export function place(city: string | null, state: string | null): string | null {

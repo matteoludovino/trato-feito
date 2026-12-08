@@ -1,4 +1,4 @@
-import { SEARCH_PAGE_SIZE, type Facet, type ProjectFilters, type ProjectSort } from "@lance/shared";
+import { SEARCH_PAGE_SIZE, type Facet, type ProjectFilters, type ProjectSort } from "@trato-feito/shared";
 import { Prisma } from "../generated/prisma/client.ts";
 import type { PrismaService } from "../prisma/prisma.service.ts";
 import { visibleToSql } from "../sandbox/scope.ts";

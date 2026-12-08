@@ -1,6 +1,6 @@
 "use client";
 
-import type { Me } from "@lance/shared";
+import type { Me } from "@trato-feito/shared";
 import type { ReactNode } from "react";
 import { RequireSession } from "@/components/require-session";
 import { Notice } from "@/components/ui/notice";

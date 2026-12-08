@@ -1,5 +1,5 @@
 import { BadRequestException } from "@nestjs/common";
-import { SEARCH_MAX_PAGES, SEARCH_PAGE_SIZE, type Facet } from "@lance/shared";
+import { SEARCH_MAX_PAGES, SEARCH_PAGE_SIZE, type Facet } from "@trato-feito/shared";
 import { z } from "zod";
 import { Prisma } from "../generated/prisma/client.ts";
 

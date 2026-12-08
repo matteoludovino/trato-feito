@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { API_VERSION } from "@lance/shared";
+import { API_VERSION } from "@trato-feito/shared";
 import { checkServer } from "./health";
 
 const respond =

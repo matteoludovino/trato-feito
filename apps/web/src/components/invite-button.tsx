@@ -1,6 +1,6 @@
 "use client";
 
-import type { ProjectSummary } from "@lance/shared";
+import type { ProjectSummary } from "@trato-feito/shared";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useState } from "react";

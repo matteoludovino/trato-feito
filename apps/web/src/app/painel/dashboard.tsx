@@ -10,7 +10,7 @@ import {
   type Me,
   type MyProposal,
   type ProjectSummary,
-} from "@lance/shared";
+} from "@trato-feito/shared";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { api } from "@/lib/api";

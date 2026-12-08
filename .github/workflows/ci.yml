@@ -16,15 +16,15 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_USER: lance
-          POSTGRES_PASSWORD: lance
-          POSTGRES_DB: lance
+          POSTGRES_USER: tratofeito
+          POSTGRES_PASSWORD: tratofeito
+          POSTGRES_DB: tratofeito
         ports: ["5439:5432"]
         options: >-
-          --health-cmd "pg_isready -U lance -d lance"
+          --health-cmd "pg_isready -U tratofeito -d tratofeito"
           --health-interval 5s --health-timeout 3s --health-retries 10
     env:
-      DATABASE_URL: postgresql://lance:lance@localhost:5439/lance
+      DATABASE_URL: postgresql://tratofeito:tratofeito@localhost:5439/tratofeito
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: docker build -f apps/api/Dockerfile -t lance-api .
+      - run: docker build -f apps/api/Dockerfile -t trato-feito-api .
 
   e2e:
     runs-on: ubuntu-latest
@@ -53,12 +53,12 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_USER: lance
-          POSTGRES_PASSWORD: lance
-          POSTGRES_DB: lance
+          POSTGRES_USER: tratofeito
+          POSTGRES_PASSWORD: tratofeito
+          POSTGRES_DB: tratofeito
         ports: ["5439:5432"]
         options: >-
-          --health-cmd "pg_isready -U lance -d lance"
+          --health-cmd "pg_isready -U tratofeito -d tratofeito"
           --health-interval 5s --health-timeout 3s --health-retries 10
       # Real email: the tests read the links the API sends.
       mailpit:

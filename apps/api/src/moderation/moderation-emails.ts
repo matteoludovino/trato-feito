@@ -1,5 +1,5 @@
 import { Inject, Injectable, type OnModuleInit } from "@nestjs/common";
-import { REPORT_REASON_LABELS } from "@lance/shared";
+import { REPORT_REASON_LABELS } from "@trato-feito/shared";
 import { ENV, type Env } from "../env.ts";
 import { Mailer } from "../mail/mailer.service.ts";
 import { moderationNotice } from "../mail/templates.ts";
@@ -32,13 +32,13 @@ export class ModerationEmails implements OnModuleInit {
       const why = REPORT_REASON_LABELS[notice.reason].toLowerCase();
       const email =
         notice.resolution === "suspended"
-          ? moderationNotice(person.name, "Sua conta no Lance foi suspensa", [
+          ? moderationNotice(person.name, "Sua conta no Trato Feito foi suspensa", [
               `Depois de uma denúncia por ${why}, a moderação suspendeu a sua conta: você não consegue entrar, e seus projetos e perfis não aparecem para ninguém.`,
               "Se acha que foi um engano, responda a este e-mail contando o que aconteceu.",
             ])
-          : moderationNotice(person.name, "Um conteúdo seu foi ocultado no Lance", [
+          : moderationNotice(person.name, "Um conteúdo seu foi ocultado no Trato Feito", [
               `${WHAT[notice.targetType]} (“${notice.label}”) foi ocultado pela moderação depois de uma denúncia por ${why}.`,
-              `Sua conta continua ativa. Releia as regras do Lance em ${new URL("/", this.env.WEB_URL).href} para evitar novas denúncias.`,
+              `Sua conta continua ativa. Releia as regras do Trato Feito em ${new URL("/", this.env.WEB_URL).href} para evitar novas denúncias.`,
             ]);
       await this.mailer.send(
         { userId: person.id, email: person.email, sandboxId: person.sandboxId },

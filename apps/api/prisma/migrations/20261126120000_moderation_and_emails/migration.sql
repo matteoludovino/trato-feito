@@ -87,10 +87,10 @@ ALTER TABLE "reports" ADD CONSTRAINT "reports_resolution_valid" CHECK (
 ALTER TABLE "reports" ADD CONSTRAINT "reports_details_length" CHECK (char_length("details") <= 1000);
 
 -- The audit log is append-only: no UPDATE, no DELETE, no TRUNCATE. The one way out is removing whole
--- demo sandboxes (and tests resetting the database), which set lance.purge for their own transaction.
+-- demo sandboxes (and tests resetting the database), which set trato_feito.purge for their own transaction.
 CREATE FUNCTION audit_append_only() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-  IF TG_OP IN ('DELETE', 'TRUNCATE') AND current_setting('lance.purge', true) = 'on' THEN
+  IF TG_OP IN ('DELETE', 'TRUNCATE') AND current_setting('trato_feito.purge', true) = 'on' THEN
     RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NULL END;
   END IF;
   RAISE EXCEPTION 'the audit log is append-only (% on %)', TG_OP, TG_TABLE_NAME USING ERRCODE = '42501';

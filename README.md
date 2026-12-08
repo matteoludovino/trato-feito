@@ -1,4 +1,4 @@
-# Lance
+# Trato Feito
 
 A two-sided marketplace for digital freelance work: clients post projects, freelancers send proposals, the
 client hires one under a contract split into milestones, payment is held in (simulated) escrow and released
@@ -112,7 +112,7 @@ A few rules every feature builds on:
 - **Moderation leaves a trail.** Every admin decision, and every report an admin opens, is written to an
   audit log in the same transaction as the action; like the ledger, the database refuses to change or
   delete it. Admins act only within their own corner of the marketplace (a demo's admin, only on what was
-  created in that demo). Granting admin is a command (`npm run admin:grant -w @lance/api -- email`),
+  created in that demo). Granting admin is a command (`npm run admin:grant -w @trato-feito/api -- email`),
   never a route.
 - **Links that act without a session are signed.** Unsubscribe links carry the person and the category
   signed with HMAC (`SIGNING_SECRET`, required in production); the one-click endpoint is the only
@@ -127,21 +127,21 @@ Requirements: Node.js 22.18+, Docker.
 
 ```bash
 npm install
-npm run db:up                      # PostgreSQL on :5439, Mailpit (email catcher) on :8025
+npm run db:up                        # PostgreSQL on :5439, Mailpit (email catcher) on :8025
 cp .env.example apps/api/.env
-npm run db:migrate -w @lance/api
-npm run db:seed -w @lance/api      # the seeded freelancers and clients
-npm run dev                        # API on :8040, web on http://localhost:3030
+npm run db:migrate -w @trato-feito/api
+npm run db:seed -w @trato-feito/api  # the seeded freelancers and clients
+npm run dev                          # API on :8040, web on http://localhost:3030
 ```
 
-| Script                                        | Does                                                |
-| --------------------------------------------- | --------------------------------------------------- |
-| `npm test`                                    | All tests (API tests run against a real PostgreSQL) |
-| `npm run build && npm run e2e`                | Playwright end-to-end tests, with real email        |
-| `npm run lint` / `typecheck` / `format:check` | Across all workspaces                               |
-| `npm run build`                               | API bundle and web build                            |
-| `docker build -f apps/api/Dockerfile .`       | API image (applies migrations on start)             |
-| `npm run admin:grant -w @lance/api -- EMAIL`  | Makes a verified account an admin                   |
+| Script                                             | Does                                                |
+| -------------------------------------------------- | --------------------------------------------------- |
+| `npm test`                                         | All tests (API tests run against a real PostgreSQL) |
+| `npm run build && npm run e2e`                     | Playwright end-to-end tests, with real email        |
+| `npm run lint` / `typecheck` / `format:check`      | Across all workspaces                               |
+| `npm run build`                                    | API bundle and web build                            |
+| `docker build -f apps/api/Dockerfile .`            | API image (applies migrations on start)             |
+| `npm run admin:grant -w @trato-feito/api -- EMAIL` | Makes a verified account an admin                   |
 
 ## Roadmap
 

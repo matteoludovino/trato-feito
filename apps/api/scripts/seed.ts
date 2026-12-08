@@ -1,4 +1,4 @@
-// Usage: npm run db:seed -w @lance/api (uses DATABASE_URL from apps/api/.env)
+// Usage: npm run db:seed -w @trato-feito/api (uses DATABASE_URL from apps/api/.env)
 import { existsSync } from "node:fs";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client.ts";

@@ -1,6 +1,6 @@
 "use client";
 
-import type { Me } from "@lance/shared";
+import type { Me } from "@trato-feito/shared";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";

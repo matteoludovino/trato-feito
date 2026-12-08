@@ -1,5 +1,5 @@
 {
-  "name": "@lance/api",
+  "name": "@trato-feito/api",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.5",
-    "@lance/shared": "^0.0.0",
+    "@trato-feito/shared": "^0.0.0",
     "@nestjs/common": "^12.6.0",
     "@nestjs/core": "^12.6.0",
     "@nestjs/platform-fastify": "^12.6.0",

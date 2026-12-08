@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 // End-to-end runs against the production builds (npm run build first): the bundled API and `next start`,
 // on their usual ports, with a database of their own, sending real email to Mailpit (npm run db:up).
 const E2E_DATABASE_URL =
-  process.env["E2E_DATABASE_URL"] ?? "postgresql://lance:lance@localhost:5439/lance_e2e";
+  process.env["E2E_DATABASE_URL"] ?? "postgresql://tratofeito:tratofeito@localhost:5439/tratofeito_e2e";
 
 export default defineConfig({
   testDir: "e2e",
@@ -24,7 +24,7 @@ export default defineConfig({
     {
       // Playwright starts the servers before any global setup: the database is prepared (migrated, with
       // the seeded marketplace) right before the API starts.
-      command: `npm run db:prepare -w @lance/api -- ${E2E_DATABASE_URL} && npm run db:seed -w @lance/api && npm run start -w @lance/api`,
+      command: `npm run db:prepare -w @trato-feito/api -- ${E2E_DATABASE_URL} && npm run db:seed -w @trato-feito/api && npm run start -w @trato-feito/api`,
       url: "http://localhost:8040/api/health",
       env: {
         DATABASE_URL: E2E_DATABASE_URL,
@@ -41,7 +41,7 @@ export default defineConfig({
       timeout: 60_000,
     },
     {
-      command: "npm run start -w @lance/web",
+      command: "npm run start -w @trato-feito/web",
       url: "http://localhost:3030",
       reuseExistingServer: false,
       timeout: 60_000,

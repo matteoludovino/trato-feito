@@ -1,6 +1,6 @@
 "use client";
 
-import { reviewInput, type ContractReviews, type ContractView } from "@lance/shared";
+import { reviewInput, type ContractReviews, type ContractView } from "@trato-feito/shared";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { ReviewItem } from "@/components/review-list";

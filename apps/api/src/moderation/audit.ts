@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { AuditEntryView } from "@lance/shared";
+import type { AuditEntryView } from "@trato-feito/shared";
 import type { AuthUser } from "../auth/auth-user.ts";
 import { uuidv7 } from "../common/ids.ts";
 import type { Prisma } from "../generated/prisma/client.ts";

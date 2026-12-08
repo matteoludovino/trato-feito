@@ -1,4 +1,10 @@
-import { categoryLabel, skillLabel, type PublicFreelancer, type Page, type ReviewView } from "@lance/shared";
+import {
+  categoryLabel,
+  skillLabel,
+  type PublicFreelancer,
+  type Page,
+  type ReviewView,
+} from "@trato-feito/shared";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";

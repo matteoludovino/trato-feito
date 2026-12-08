@@ -1,4 +1,4 @@
-import { categoryLabel, formatBRL, skillLabel, type FreelancerCard as Card } from "@lance/shared";
+import { categoryLabel, formatBRL, skillLabel, type FreelancerCard as Card } from "@trato-feito/shared";
 import Link from "next/link";
 import { initials, place } from "./profile-page";
 import { ReputationLine } from "./stars";

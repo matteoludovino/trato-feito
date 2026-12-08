@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { ServerEvent } from "@lance/shared";
+import type { ServerEvent } from "@trato-feito/shared";
 
 /** What the hub needs from a socket (the ws library's WebSocket, or a fake in tests). */
 export interface Peer {

@@ -17,12 +17,12 @@ declare module "fastify" {
   }
 }
 
-export const IS_PUBLIC = "lance:public";
+export const IS_PUBLIC = "trato-feito:public";
 
 /** The route answers anyone; the signed-in user, if any, is still available through `@Viewer()`. */
 export const Public = () => SetMetadata(IS_PUBLIC, true);
 
-export const ANY_ORIGIN = "lance:any-origin";
+export const ANY_ORIGIN = "trato-feito:any-origin";
 /**
  * A state-changing route that may be called from anywhere (no Origin check): only for requests that
  * carry their own proof, like a signed one-click unsubscribe link posted by an email client.

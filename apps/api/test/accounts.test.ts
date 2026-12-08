@@ -26,7 +26,7 @@ describe("sign-up and verification", () => {
     expect(browser.cookie).toBeNull();
 
     const [email] = await emailsTo(app, "ana@exemplo.com");
-    expect(email).toMatchObject({ kind: "verify_email", subject: "Confirme seu e-mail no Lance" });
+    expect(email).toMatchObject({ kind: "verify_email", subject: "Confirme seu e-mail no Trato Feito" });
     // The token travels in the fragment, which browsers never send to a server.
     expect(email!.text).toMatch(/http:\/\/localhost:3030\/verificar#t=[\w-]{43}/);
 
@@ -35,7 +35,7 @@ describe("sign-up and verification", () => {
     });
     expect(verify.statusCode).toBe(200);
     expect(verify.json()).toMatchObject({ name: "Ana Souza", email: "ana@exemplo.com", emailVerified: true });
-    expect(verify.cookies.find((c) => c.name === "lance_session")).toMatchObject({
+    expect(verify.cookies.find((c) => c.name === "trato_feito_session")).toMatchObject({
       httpOnly: true,
       sameSite: "Lax",
       path: "/",
@@ -167,7 +167,7 @@ describe("signing in", () => {
     clock.advance(16 * DAY);
     const renewed = await browser.get("/api/me");
     expect(renewed.statusCode).toBe(200);
-    expect(renewed.cookies.some((c) => c.name === "lance_session")).toBe(true);
+    expect(renewed.cookies.some((c) => c.name === "trato_feito_session")).toBe(true);
 
     clock.advance(29 * DAY);
     expect((await browser.get("/api/me")).statusCode).toBe(200);

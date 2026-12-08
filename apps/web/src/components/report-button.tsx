@@ -1,6 +1,11 @@
 "use client";
 
-import { REPORT_REASONS, REPORT_REASON_LABELS, type ReportReason, type ReportTarget } from "@lance/shared";
+import {
+  REPORT_REASONS,
+  REPORT_REASON_LABELS,
+  type ReportReason,
+  type ReportTarget,
+} from "@trato-feito/shared";
 import { useId, useState } from "react";
 import { api, ApiFailure } from "@/lib/api";
 import { useMe } from "@/lib/session";

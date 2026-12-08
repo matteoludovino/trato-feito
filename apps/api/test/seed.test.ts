@@ -29,12 +29,12 @@ describe("seed", () => {
     expect(marina.json()).toMatchObject({ name: "Marina Costa", skills: ["react", "nextjs", "typescript"] });
     expect((await visitor.get(`/api/clients/${seedId("cafe-serra")}`)).json().company).toBe("Café da Serra");
     const login = await visitor.post("/api/auth/login", {
-      email: "marina-costa@seed.lance.invalid",
+      email: "marina-costa@seed.tratofeito.invalid",
       password: "qualquer-coisa",
     });
     expect(login.statusCode).toBe(401);
     expect(
-      (await visitor.post("/api/auth/forgot-password", { email: "marina-costa@seed.lance.invalid" }))
+      (await visitor.post("/api/auth/forgot-password", { email: "marina-costa@seed.tratofeito.invalid" }))
         .statusCode,
     ).toBe(202);
     expect(await db.outboxEvent.count()).toBe(0);

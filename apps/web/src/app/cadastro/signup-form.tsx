@@ -1,6 +1,6 @@
 "use client";
 
-import { signupInput } from "@lance/shared";
+import { signupInput } from "@trato-feito/shared";
 import { useState, type FormEvent } from "react";
 import { AuthCard, TextLink } from "@/components/auth-card";
 import { ResendVerification } from "@/components/resend-verification";
@@ -45,8 +45,8 @@ export function SignupForm() {
       <AuthCard title="Confira seu e-mail">
         <p className="text-stone-700">
           Enviamos um link de confirmação para{" "}
-          <strong className="font-medium text-stone-900">{sentTo}</strong>. Abra-o para entrar no Lance. Ele
-          vale por 48 horas.
+          <strong className="font-medium text-stone-900">{sentTo}</strong>. Abra-o para entrar no Trato Feito.
+          Ele vale por 48 horas.
         </p>
         <ResendVerification email={sentTo} />
       </AuthCard>

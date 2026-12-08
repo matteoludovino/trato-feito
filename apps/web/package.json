@@ -1,5 +1,5 @@
 {
-  "name": "@lance/web",
+  "name": "@trato-feito/web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -11,7 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@lance/shared": "*",
+    "@trato-feito/shared": "*",
     "@tanstack/react-query": "^5.108.4",
     "next": "16.4.6",
     "react": "^19.3.1",

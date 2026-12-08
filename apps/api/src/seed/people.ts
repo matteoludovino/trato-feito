@@ -1,4 +1,9 @@
-import type { CategorySlug, ClientProfileInput, FreelancerProfileInput, SkillSlug } from "@lance/shared";
+import type {
+  CategorySlug,
+  ClientProfileInput,
+  FreelancerProfileInput,
+  SkillSlug,
+} from "@trato-feito/shared";
 
 /**
  * The seeded marketplace's people: visible to everyone, owned by no sandbox, unable to sign in (no

@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import type { EmailPreferences } from "@lance/shared";
+import type { EmailPreferences } from "@trato-feito/shared";
 import { Mailer } from "../src/mail/mailer.service.ts";
 import { verifyEmail, proposalReceived } from "../src/mail/templates.ts";
 import { PrismaService } from "../src/prisma/prisma.service.ts";

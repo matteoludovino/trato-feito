@@ -1,6 +1,6 @@
 "use client";
 
-import type { ConversationSummary } from "@lance/shared";
+import type { ConversationSummary } from "@trato-feito/shared";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { api } from "@/lib/api";

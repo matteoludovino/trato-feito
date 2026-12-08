@@ -6,7 +6,7 @@ import type {
   ReportReason,
   ReportTarget,
   ReportView,
-} from "@lance/shared";
+} from "@trato-feito/shared";
 import type { AuthUser } from "../auth/auth-user.ts";
 import { uuidv7 } from "../common/ids.ts";
 import { RateLimiter } from "../common/rate-limiter.ts";
@@ -259,7 +259,7 @@ export class Reports {
       throw new ForbiddenException({
         code: "outside_sandbox",
         message:
-          "Isto pertence à vitrine do Lance: aqui você só modera o que foi criado na sua demonstração.",
+          "Isto pertence à vitrine do Trato Feito: aqui você só modera o que foi criado na sua demonstração.",
       });
     }
   }

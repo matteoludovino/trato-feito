@@ -1,5 +1,5 @@
 import { Inject, Injectable, Logger, ServiceUnavailableException } from "@nestjs/common";
-import { createProjectInput, proposalInput, type DemoEmail, type Me } from "@lance/shared";
+import { createProjectInput, proposalInput, type DemoEmail, type Me } from "@trato-feito/shared";
 import type { FastifyReply } from "fastify";
 import type { AuthUser } from "../auth/auth-user.ts";
 import { Sessions } from "../auth/sessions.service.ts";
@@ -164,7 +164,7 @@ export class Demo {
 }
 
 function emailOf(persona: Persona, sandboxId: string): string {
-  return `${persona}.${sandboxId}@demo.lance.invalid`;
+  return `${persona}.${sandboxId}@demo.tratofeito.invalid`;
 }
 
 /** Someone acting in the demo's sandbox, without a browser session. */

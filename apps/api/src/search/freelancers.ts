@@ -4,7 +4,7 @@ import {
   type Facet,
   type FreelancerFilters,
   type FreelancerSort,
-} from "@lance/shared";
+} from "@trato-feito/shared";
 import { Prisma } from "../generated/prisma/client.ts";
 import type { PrismaService } from "../prisma/prisma.service.ts";
 import { countedReviews } from "../reviews/reputation.ts";

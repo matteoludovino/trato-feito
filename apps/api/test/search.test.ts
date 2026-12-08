@@ -5,7 +5,7 @@ import {
   SEARCH_PAGE_SIZE,
   type FreelancerResults,
   type ProjectResults,
-} from "@lance/shared";
+} from "@trato-feito/shared";
 import { uuidv7 } from "../src/common/ids.ts";
 import { PrismaService } from "../src/prisma/prisma.service.ts";
 import { Sandboxes } from "../src/sandbox/sandboxes.service.ts";

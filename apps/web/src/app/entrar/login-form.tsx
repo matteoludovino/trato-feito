@@ -1,6 +1,6 @@
 "use client";
 
-import { loginInput, type Me } from "@lance/shared";
+import { loginInput, type Me } from "@trato-feito/shared";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { AuthCard, TextLink } from "@/components/auth-card";

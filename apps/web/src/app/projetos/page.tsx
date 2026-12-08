@@ -1,4 +1,4 @@
-import { PROJECT_SORT_LABELS, projectFilters, type ProjectResults } from "@lance/shared";
+import { PROJECT_SORT_LABELS, projectFilters, type ProjectResults } from "@trato-feito/shared";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ProjectCard } from "@/components/project-card";

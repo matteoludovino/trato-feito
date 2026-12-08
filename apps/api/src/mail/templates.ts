@@ -51,7 +51,7 @@ function layout({
   ].join("\n");
   const html = `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#f6f7f9;font-family:Arial,Helvetica,sans-serif;color:#1c2024">
 <div style="max-width:520px;margin:0 auto;padding:32px 24px">
-<p style="font-size:20px;font-weight:bold;margin:0 0 24px">Lance</p>
+<p style="font-size:20px;font-weight:bold;margin:0 0 24px">Trato Feito</p>
 <p style="margin:0 0 16px">${escape(greeting)}</p>
 ${paragraphs.map((paragraph) => `<p style="margin:0 0 16px;line-height:1.5">${escape(paragraph)}</p>`).join("\n")}
 ${
@@ -70,10 +70,10 @@ const IGNORE = "Se não foi você, ignore este e-mail: nada muda na sua conta.";
 
 export function verifyEmail(name: string, url: string): Email {
   return layout({
-    subject: "Confirme seu e-mail no Lance",
+    subject: "Confirme seu e-mail no Trato Feito",
     greeting: `Olá, ${name}!`,
     paragraphs: [
-      "Falta pouco: confirme que este e-mail é seu para entrar no Lance.",
+      "Falta pouco: confirme que este e-mail é seu para entrar no Trato Feito.",
       "O link vale por 48 horas e pode ser usado uma vez.",
     ],
     action: { label: "Confirmar e-mail", url },
@@ -83,7 +83,7 @@ export function verifyEmail(name: string, url: string): Email {
 
 export function resetPassword(name: string, url: string): Email {
   return layout({
-    subject: "Redefina sua senha do Lance",
+    subject: "Redefina sua senha do Trato Feito",
     greeting: `Olá, ${name}!`,
     paragraphs: [
       "Recebemos um pedido para redefinir a senha da sua conta.",
@@ -100,15 +100,15 @@ export function signupWithExistingEmail(name: string, loginUrl: string): Email {
     subject: "Alguém tentou criar uma conta com seu e-mail",
     greeting: `Olá, ${name}!`,
     paragraphs: [
-      "Alguém tentou criar uma conta no Lance com este e-mail, mas você já tem uma.",
+      "Alguém tentou criar uma conta no Trato Feito com este e-mail, mas você já tem uma.",
       "Se foi você, é só entrar. Esqueceu a senha? Use “Esqueci minha senha” na página de entrada.",
     ],
-    action: { label: "Entrar no Lance", url: loginUrl },
+    action: { label: "Entrar no Trato Feito", url: loginUrl },
     footer: IGNORE,
   });
 }
 
-const NOTICE = "Você recebe este e-mail porque tem uma conta no Lance.";
+const NOTICE = "Você recebe este e-mail porque tem uma conta no Trato Feito.";
 
 export function proposalReceived(
   name: string,
@@ -185,7 +185,7 @@ export function moderationNotice(name: string, subject: string, paragraphs: stri
     subject,
     greeting: `Olá, ${name}!`,
     paragraphs,
-    footer: "Você recebe este e-mail porque a moderação do Lance tomou uma decisão sobre a sua conta.",
+    footer: "Você recebe este e-mail porque a moderação do Trato Feito tomou uma decisão sobre a sua conta.",
   });
 }
 

@@ -1,4 +1,4 @@
-import type { ProjectDetail } from "@lance/shared";
+import type { ProjectDetail } from "@trato-feito/shared";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";

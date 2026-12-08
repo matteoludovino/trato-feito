@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { freelancerProfileInput, signupInput } from "@lance/shared";
+import { freelancerProfileInput, signupInput } from "@trato-feito/shared";
 import { validate } from "./forms";
 
 describe("validate", () => {

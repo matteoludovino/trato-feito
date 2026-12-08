@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import type { ContractSummary, ContractView, WalletView } from "@lance/shared";
+import type { ContractSummary, ContractView, WalletView } from "@trato-feito/shared";
 import { reconcile } from "../src/ledger/reconciliation.ts";
 import { PrismaService } from "../src/prisma/prisma.service.ts";
 import { Sandboxes } from "../src/sandbox/sandboxes.service.ts";
@@ -300,7 +300,7 @@ describe("retry keys", () => {
         remoteAddress: client.browser.ip,
         headers: {
           origin: "http://localhost:3030",
-          cookie: `lance_session=${client.browser.cookie}`,
+          cookie: `trato_feito_session=${client.browser.cookie}`,
           ...(key ? { "idempotency-key": key } : {}),
         },
       });

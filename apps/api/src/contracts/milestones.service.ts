@@ -6,7 +6,7 @@ import {
   NotFoundException,
   type OnModuleInit,
 } from "@nestjs/common";
-import { MAX_REVISIONS, REVIEW_WINDOW_DAYS, type MilestoneActionResult } from "@lance/shared";
+import { MAX_REVISIONS, REVIEW_WINDOW_DAYS, type MilestoneActionResult } from "@trato-feito/shared";
 import type { AuthUser } from "../auth/auth-user.ts";
 import { expectChanged, transaction } from "../common/transactions.ts";
 import type { MilestoneStatus, Prisma } from "../generated/prisma/client.ts";

@@ -32,7 +32,7 @@ test("a report reaches the admin, who hides the project from everyone", async ({
   // The admin finds it, reads it, and hides the project.
   const moderator = await otherPerson(browser);
   const adminEmail = newEmail("admin");
-  await signUp(moderator, "Equipe Lance", adminEmail);
+  await signUp(moderator, "Equipe Trato Feito", adminEmail);
   grantAdmin(adminEmail);
   await moderator.goto("/admin");
   await expect(moderator.getByRole("heading", { name: "Administração" })).toBeVisible();
@@ -91,7 +91,7 @@ test("a dispute is decided by an admin, and the money follows", async ({ page: c
 
   const moderator = await otherPerson(browser);
   const adminEmail = newEmail("admin");
-  await signUp(moderator, "Equipe Lance", adminEmail);
+  await signUp(moderator, "Equipe Trato Feito", adminEmail);
   grantAdmin(adminEmail);
   await moderator.goto("/admin");
   await moderator.getByRole("tab", { name: "Disputas" }).click();

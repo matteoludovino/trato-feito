@@ -1,5 +1,5 @@
 import { Body, Controller, HttpCode, Post, Req, Res } from "@nestjs/common";
-import { emailInput, loginInput, resetInput, signupInput, verifyInput, type Me } from "@lance/shared";
+import { emailInput, loginInput, resetInput, signupInput, verifyInput, type Me } from "@trato-feito/shared";
 import type { FastifyReply, FastifyRequest } from "fastify";
 import type { z } from "zod";
 import { ZodPipe } from "../common/zod.pipe.ts";

@@ -1,6 +1,6 @@
 "use client";
 
-import { proposalInput, proposalPrice, type ProposalView } from "@lance/shared";
+import { proposalInput, proposalPrice, type ProposalView } from "@trato-feito/shared";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { api, ApiFailure } from "@/lib/api";

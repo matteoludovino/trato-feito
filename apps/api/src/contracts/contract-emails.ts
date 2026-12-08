@@ -1,5 +1,5 @@
 import { Inject, Injectable, type OnModuleInit } from "@nestjs/common";
-import { formatBRL } from "@lance/shared";
+import { formatBRL } from "@trato-feito/shared";
 import { ENV, type Env } from "../env.ts";
 import { Mailer } from "../mail/mailer.service.ts";
 import { milestoneUpdate } from "../mail/templates.ts";
@@ -46,7 +46,8 @@ const COPY: Record<Change, Copy> = {
   disputed: {
     to: ["client", "freelancer"],
     subject: (m) => `Disputa aberta na etapa “${m}”`,
-    sentence: (m) => `Uma disputa foi aberta na etapa “${m}”. A equipe do Lance vai analisar e decidir.`,
+    sentence: (m) =>
+      `Uma disputa foi aberta na etapa “${m}”. A equipe do Trato Feito vai analisar e decidir.`,
   },
   cancelled: {
     to: ["client", "freelancer"],

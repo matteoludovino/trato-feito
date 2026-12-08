@@ -10,7 +10,7 @@ import {
   parseBRL,
   updateAccountInput,
   type Me,
-} from "@lance/shared";
+} from "@trato-feito/shared";
 import { useState, type FormEvent, type ReactNode } from "react";
 import type { z } from "zod";
 import { RequireSession } from "@/components/require-session";

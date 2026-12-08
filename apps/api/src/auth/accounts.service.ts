@@ -1,5 +1,5 @@
 import { ForbiddenException, Injectable, UnauthorizedException, BadRequestException } from "@nestjs/common";
-import type { LoginInput, Me, ResetInput, SignupInput } from "@lance/shared";
+import type { LoginInput, Me, ResetInput, SignupInput } from "@trato-feito/shared";
 import type { FastifyReply } from "fastify";
 import { uuidv7 } from "../common/ids.ts";
 import { RateLimiter } from "../common/rate-limiter.ts";

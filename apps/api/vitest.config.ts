@@ -2,7 +2,7 @@ import swc from "unplugin-swc";
 import { defineConfig } from "vitest/config";
 
 export const TEST_DATABASE_URL =
-  process.env["TEST_DATABASE_URL"] ?? "postgresql://lance:lance@localhost:5439/lance_test";
+  process.env["TEST_DATABASE_URL"] ?? "postgresql://tratofeito:tratofeito@localhost:5439/tratofeito_test";
 
 export default defineConfig({
   // NestJS needs decorator metadata, which Vite's esbuild transform doesn't emit: compile with SWC.

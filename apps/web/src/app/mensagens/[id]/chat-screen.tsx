@@ -1,6 +1,11 @@
 "use client";
 
-import { detectContact, type ConversationView, type MessageView, type SentMessage } from "@lance/shared";
+import {
+  detectContact,
+  type ConversationView,
+  type MessageView,
+  type SentMessage,
+} from "@trato-feito/shared";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
@@ -35,7 +40,7 @@ interface Pending {
 }
 
 const WARNING =
-  "Antes de fechar contrato, combine tudo por aqui: fora do Lance não há custódia do pagamento nem disputa se algo der errado.";
+  "Antes de fechar contrato, combine tudo por aqui: fora do Trato Feito não há custódia do pagamento nem disputa se algo der errado.";
 
 function Chat({ id, meId }: { id: string; meId: string }) {
   const queries = useQueryClient();

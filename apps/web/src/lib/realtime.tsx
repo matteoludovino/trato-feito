@@ -1,6 +1,6 @@
 "use client";
 
-import type { ConversationView, ServerEvent } from "@lance/shared";
+import type { ConversationView, ServerEvent } from "@trato-feito/shared";
 import { useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { createContext, useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { api } from "./api";

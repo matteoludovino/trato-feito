@@ -1,6 +1,6 @@
 "use client";
 
-import type { Reputation } from "@lance/shared";
+import type { Reputation } from "@trato-feito/shared";
 
 /** Five stars, filled up to the rating (read-only). */
 export function Stars({ rating, size = "text-base" }: { rating: number; size?: string }) {

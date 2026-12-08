@@ -1,4 +1,4 @@
-import type { ContractView, Me } from "@lance/shared";
+import type { ContractView, Me } from "@trato-feito/shared";
 import { createApp } from "../src/bootstrap.ts";
 import { uuidv7 } from "../src/common/ids.ts";
 import { hashToken, newToken } from "../src/common/secrets.ts";
@@ -27,8 +27,8 @@ export async function resetDb(db: PrismaService): Promise<void> {
   // The ledger is append-only; tests clear it the one way the database allows (a purge, for this
   // transaction only).
   await db.$transaction([
-    db.$executeRawUnsafe(`SELECT set_config('lance.ledger_purge', 'on', true)`),
-    db.$executeRawUnsafe(`SELECT set_config('lance.purge', 'on', true)`),
+    db.$executeRawUnsafe(`SELECT set_config('trato_feito.ledger_purge', 'on', true)`),
+    db.$executeRawUnsafe(`SELECT set_config('trato_feito.purge', 'on', true)`),
     db.$executeRawUnsafe(
       `TRUNCATE users, sandboxes, sessions, email_tokens, sent_emails, outbox_events,
         client_profiles, freelancer_profiles, projects, proposals, contracts, contract_milestones,
@@ -57,11 +57,11 @@ export class Browser {
       remoteAddress: this.ip,
       headers: {
         origin: ORIGIN,
-        ...(this.cookie ? { cookie: `lance_session=${this.cookie}` } : {}),
+        ...(this.cookie ? { cookie: `trato_feito_session=${this.cookie}` } : {}),
       },
       ...(payload ? { payload } : {}),
     });
-    const set = response.cookies.find((cookie) => cookie.name === "lance_session");
+    const set = response.cookies.find((cookie) => cookie.name === "trato_feito_session");
     if (set) this.cookie = set.value || null;
     return response;
   }
@@ -104,7 +104,7 @@ export async function directUser(app: App, { sandboxId = null as string | null, 
   const db = app.get(PrismaService);
   const id = uuidv7();
   await db.user.create({
-    data: { id, email: `${id}@teste.lance`, name, sandboxId, emailVerifiedAt: new Date() },
+    data: { id, email: `${id}@teste.tratofeito`, name, sandboxId, emailVerifiedAt: new Date() },
   });
   const token = newToken();
   await db.session.create({

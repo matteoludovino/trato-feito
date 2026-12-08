@@ -1,6 +1,6 @@
 import { Controller, Get } from "@nestjs/common";
 import { Public } from "../auth/auth-user.ts";
-import { API_VERSION, type HealthResponse } from "@lance/shared";
+import { API_VERSION, type HealthResponse } from "@trato-feito/shared";
 
 @Controller("health")
 export class HealthController {

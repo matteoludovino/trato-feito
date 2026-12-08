@@ -1,6 +1,6 @@
 "use client";
 
-import { password as passwordSchema, type Me } from "@lance/shared";
+import { password as passwordSchema, type Me } from "@trato-feito/shared";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { z } from "zod";

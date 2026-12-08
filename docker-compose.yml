@@ -3,15 +3,15 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: lance
-      POSTGRES_PASSWORD: lance
-      POSTGRES_DB: lance
+      POSTGRES_USER: tratofeito
+      POSTGRES_PASSWORD: tratofeito
+      POSTGRES_DB: tratofeito
     ports:
       - "5439:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U lance -d lance"]
+      test: ["CMD-SHELL", "pg_isready -U tratofeito -d tratofeito"]
       interval: 5s
       timeout: 3s
       retries: 10

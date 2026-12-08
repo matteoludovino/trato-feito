@@ -11,20 +11,20 @@ ALTER TEXT SEARCH CONFIGURATION pt_unaccent
 
 -- array_to_string() is STABLE too (array output in general depends on settings), though not for text[];
 -- this wrapper says so, for the generated columns below. Skill slugs ("trafego-pago") split into words.
-CREATE FUNCTION lance_words(text[]) RETURNS text
+CREATE FUNCTION trato_feito_words(text[]) RETURNS text
   LANGUAGE sql IMMUTABLE PARALLEL SAFE
   RETURN array_to_string($1, ' ');
 
 -- Weighted: what the thing is called (A), its skills (B), the long text (C).
 ALTER TABLE "projects" ADD COLUMN "search" tsvector GENERATED ALWAYS AS (
   setweight(to_tsvector('pt_unaccent', "title"), 'A') ||
-  setweight(to_tsvector('pt_unaccent', lance_words("skills")), 'B') ||
+  setweight(to_tsvector('pt_unaccent', trato_feito_words("skills")), 'B') ||
   setweight(to_tsvector('pt_unaccent', "description"), 'C')
 ) STORED;
 
 ALTER TABLE "freelancer_profiles" ADD COLUMN "search" tsvector GENERATED ALWAYS AS (
   setweight(to_tsvector('pt_unaccent', "headline"), 'A') ||
-  setweight(to_tsvector('pt_unaccent', lance_words("skills")), 'B') ||
+  setweight(to_tsvector('pt_unaccent', trato_feito_words("skills")), 'B') ||
   setweight(to_tsvector('pt_unaccent', "bio"), 'C')
 ) STORED;
 

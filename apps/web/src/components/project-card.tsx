@@ -1,4 +1,4 @@
-import { categoryLabel, skillLabel, type ProjectSummary } from "@lance/shared";
+import { categoryLabel, skillLabel, type ProjectSummary } from "@trato-feito/shared";
 import Link from "next/link";
 import { ago, budget, plural } from "@/lib/format";
 

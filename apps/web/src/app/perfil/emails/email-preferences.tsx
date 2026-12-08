@@ -1,6 +1,6 @@
 "use client";
 
-import { EMAIL_CATEGORIES, EMAIL_CATEGORY_LABELS, type EmailPreferences } from "@lance/shared";
+import { EMAIL_CATEGORIES, EMAIL_CATEGORY_LABELS, type EmailPreferences } from "@trato-feito/shared";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useState } from "react";
@@ -21,8 +21,8 @@ export function EmailPreferencesForm() {
             </Link>
             <h1 className="text-2xl font-semibold tracking-tight">Preferências de e-mail</h1>
             <p className="text-stone-600">
-              Escolha o que chega na sua caixa de entrada. Tudo continua aparecendo aqui no Lance. E-mails da
-              sua conta (confirmação, troca de senha) e avisos da moderação sempre são enviados.
+              Escolha o que chega na sua caixa de entrada. Tudo continua aparecendo aqui no Trato Feito.
+              E-mails da sua conta (confirmação, troca de senha) e avisos da moderação sempre são enviados.
             </p>
           </div>
           <Choices />

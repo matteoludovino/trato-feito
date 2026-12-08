@@ -7,7 +7,7 @@ const LABELS: Record<ServerState | "checking", { text: string; dot: string }> = 
   checking: { text: "Acordando o servidor (pode levar uns 40 s)…", dot: "bg-amber-500 animate-pulse" },
   online: { text: "Servidor online", dot: "bg-emerald-600" },
   offline: { text: "Servidor indisponível no momento", dot: "bg-red-600" },
-  outdated: { text: "Há uma versão nova do Lance: recarregue a página", dot: "bg-amber-500" },
+  outdated: { text: "Há uma versão nova do Trato Feito: recarregue a página", dot: "bg-amber-500" },
 };
 
 /** Calls /api/health as soon as the page opens: on a free instance, that wakes the server up early. */

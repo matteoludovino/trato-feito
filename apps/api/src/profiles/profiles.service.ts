@@ -9,7 +9,7 @@ import type {
   Me,
   PublicClient,
   PublicFreelancer,
-} from "@lance/shared";
+} from "@trato-feito/shared";
 import type { ClientProfile, FreelancerProfile } from "../generated/prisma/client.ts";
 import { PrismaService } from "../prisma/prisma.service.ts";
 import { reputation, reputations } from "../reviews/reputation.ts";

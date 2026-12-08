@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { EMAIL_CATEGORIES, type EmailCategory } from "@lance/shared";
+import { EMAIL_CATEGORIES, type EmailCategory } from "@trato-feito/shared";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { ENV, type Env } from "../env.ts";
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { emailInput } from "@lance/shared";
+import { emailInput } from "@trato-feito/shared";
 import { useState, type FormEvent } from "react";
 import { AuthCard, TextLink } from "@/components/auth-card";
 import { Button } from "@/components/ui/button";

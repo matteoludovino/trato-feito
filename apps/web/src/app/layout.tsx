@@ -8,7 +8,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Lance · Freelas digitais", template: "%s · Lance" },
+  title: { default: "Trato Feito · Freelas digitais", template: "%s · Trato Feito" },
   description: "Publique um projeto, receba propostas de freelancers e pague com segurança, por etapas.",
 };
 

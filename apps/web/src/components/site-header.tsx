@@ -36,7 +36,7 @@ export function SiteHeader() {
     <header className="border-b border-stone-200 bg-white/80 backdrop-blur">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 px-4 py-2 sm:h-14 sm:flex-nowrap sm:py-0">
         <Link href={me ? "/painel" : "/"} className="text-lg font-semibold tracking-tight">
-          Lance
+          Trato Feito
         </Link>
         {me ? (
           <div role="group" aria-label="Modo" className="hidden rounded-lg bg-stone-100 p-0.5 sm:flex">

@@ -1,4 +1,4 @@
-import { PROPOSAL_STATUS_LABELS, type ProposalView } from "@lance/shared";
+import { PROPOSAL_STATUS_LABELS, type ProposalView } from "@trato-feito/shared";
 import { money, plural } from "@/lib/format";
 
 const TONES: Record<ProposalView["status"], string> = {

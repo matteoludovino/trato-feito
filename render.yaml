@@ -2,7 +2,7 @@
 # PostgreSQL is external (Neon free plan).
 services:
   - type: web
-    name: lance-api
+    name: trato-feito-api
     runtime: docker
     plan: free # sleeps after 15 min without traffic; the first request wakes it (~40-60 s)
     region: virginia # next to the Neon database (aws-us-east-1)

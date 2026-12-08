@@ -1,4 +1,4 @@
-import { healthResponse, isSupportedVersion } from "@lance/shared";
+import { healthResponse, isSupportedVersion } from "@trato-feito/shared";
 
 export type ServerState = "online" | "offline" | "outdated";
 

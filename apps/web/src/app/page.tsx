@@ -9,7 +9,7 @@ const STEPS = [
   },
   {
     title: "Contrate por etapas",
-    text: "Você deposita cada etapa antes de ela começar; o valor fica guardado no Lance.",
+    text: "Você deposita cada etapa antes de ela começar; o valor fica guardado no Trato Feito.",
   },
   {
     title: "Pague só o aprovado",
@@ -25,8 +25,8 @@ export default function Home() {
           Freelas digitais, pagos por etapa aprovada.
         </h1>
         <p className="max-w-2xl text-lg text-stone-700">
-          No Lance, clientes publicam projetos, freelancers propõem preço e etapas, e o dinheiro de cada etapa
-          fica guardado até a entrega ser aprovada. Conversa em tempo real, avaliações duplo-cegas e
+          No Trato Feito, clientes publicam projetos, freelancers propõem preço e etapas, e o dinheiro de cada
+          etapa fica guardado até a entrega ser aprovada. Conversa em tempo real, avaliações duplo-cegas e
           moderação.
         </p>
         <div className="flex flex-wrap items-center gap-3">

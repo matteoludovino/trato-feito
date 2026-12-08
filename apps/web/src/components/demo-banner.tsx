@@ -1,6 +1,6 @@
 "use client";
 
-import { DEMO_PERSONAS, DEMO_PERSONA_LABELS } from "@lance/shared";
+import { DEMO_PERSONAS, DEMO_PERSONA_LABELS } from "@trato-feito/shared";
 import Link from "next/link";
 import { personaOf, useEnterDemo } from "@/lib/demo";
 import { useMe } from "@/lib/session";

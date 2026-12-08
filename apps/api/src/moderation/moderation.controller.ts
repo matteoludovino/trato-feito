@@ -6,7 +6,7 @@ import {
   type AuditEntryView,
   type ReportDetail,
   type ReportView,
-} from "@lance/shared";
+} from "@trato-feito/shared";
 import type { z } from "zod";
 import { adminOnly } from "../auth/admin.ts";
 import { CurrentUser, type AuthUser } from "../auth/auth-user.ts";

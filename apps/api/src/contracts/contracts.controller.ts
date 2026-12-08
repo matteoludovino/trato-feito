@@ -10,7 +10,7 @@ import {
   type DisputeView,
   type MilestoneActionResult,
   type WalletView,
-} from "@lance/shared";
+} from "@trato-feito/shared";
 import type { FastifyRequest } from "fastify";
 import type { z } from "zod";
 import { adminOnly } from "../auth/admin.ts";

@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from "vitest";
-import { API_VERSION, healthResponse } from "@lance/shared";
+import { API_VERSION, healthResponse } from "@trato-feito/shared";
 import { PrismaService } from "../src/prisma/prisma.service.ts";
 import { testApp } from "./support.ts";
 

@@ -1,4 +1,4 @@
-import type { EmailCategory } from "@lance/shared";
+import type { EmailCategory } from "@trato-feito/shared";
 
 /**
  * Which category an email kind belongs to; null for email people can't turn off (their account,
