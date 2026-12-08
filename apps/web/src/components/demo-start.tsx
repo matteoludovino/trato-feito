@@ -1,49 +1,73 @@
 "use client";
 
-import { DEMO_PERSONAS, DEMO_PERSONA_LABELS } from "@trato-feito/shared";
+import type { DemoPersona } from "@trato-feito/shared";
 import { useEnterDemo } from "@/lib/demo";
+import { ServerStatus } from "./server-status";
 import { Notice } from "./ui/notice";
 
-/** The landing page's one-click demo: pick who to be. */
+const Spinner = () => (
+  <span
+    aria-hidden
+    className="size-3.5 animate-spin rounded-full border-2 border-current border-r-transparent"
+  />
+);
+
+const onGreen =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground disabled:opacity-70";
+
+/**
+ * The landing page's one-click demo, as a green band: the client and the freelancer get the buttons;
+ * the admin, there for a portfolio visitor's tour, a quieter link.
+ */
 export function DemoStart() {
   const { enter, busy, failure } = useEnterDemo();
+  const button = (persona: DemoPersona, label: string) => (
+    <button
+      type="button"
+      onClick={() => enter(persona)}
+      disabled={busy !== null}
+      aria-busy={busy === persona || undefined}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl border-2 border-primary-foreground px-5 py-3 font-semibold text-primary-foreground transition hover:bg-primary-foreground hover:text-primary ${onGreen}`}
+    >
+      {busy === persona ? <Spinner /> : null}
+      {label}
+    </button>
+  );
   return (
     <section
       aria-labelledby="demo-title"
-      className="grid gap-4 rounded-2xl border border-primary-border bg-primary-soft p-5"
+      className="grid gap-6 rounded-3xl bg-primary px-6 py-8 text-primary-foreground sm:px-10 lg:grid-cols-[1fr_auto] lg:items-center"
     >
-      <div className="grid gap-1">
-        <h2 id="demo-title" className="text-lg font-semibold text-foreground">
-          Experimente agora, sem cadastro
+      <div className="grid gap-2">
+        <h2 id="demo-title" className="text-3xl font-bold sm:text-4xl">
+          Experimente sem cadastro
         </h2>
-        <p className="text-sm text-foreground-soft">
-          Uma demonstração só sua, com um contrato em andamento e freelancers da vitrine respondendo. Nenhum
-          e-mail é enviado de verdade, e tudo some em 24 horas.
+        <p className="text-lg text-primary-foreground/85">Explore um contrato com valores simulados.</p>
+        <p className="text-sm text-primary-foreground/85">
+          A demonstração é só sua: freelancers da vitrine respondem em segundos, nenhum e-mail sai de verdade
+          e tudo some em 24 horas.
         </p>
       </div>
-      {failure ? <Notice tone="error">{failure}</Notice> : null}
-      <div className="grid gap-3 sm:grid-cols-3">
-        {DEMO_PERSONAS.map((persona) => (
+      <div className="grid gap-3">
+        <div className="grid gap-3 sm:grid-cols-2">
+          {button("client", "Entrar como cliente")}
+          {button("freelancer", "Entrar como freelancer")}
+        </div>
+        <ServerStatus />
+        {failure ? <Notice tone="error">{failure}</Notice> : null}
+        <p className="text-sm text-primary-foreground/85">
+          Quer ver a moderação?{" "}
           <button
-            key={persona}
             type="button"
-            onClick={() => enter(persona)}
+            onClick={() => enter("admin")}
             disabled={busy !== null}
-            aria-busy={busy === persona || undefined}
-            className="grid gap-1 rounded-xl border border-border bg-surface p-4 text-left shadow-xs transition hover:border-primary-border hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-70"
+            aria-busy={busy === "admin" || undefined}
+            className={`inline-flex items-center gap-1.5 rounded font-semibold text-primary-foreground underline underline-offset-4 hover:no-underline ${onGreen}`}
           >
-            <span className="flex items-center gap-2 font-semibold text-accent">
-              {busy === persona ? (
-                <span
-                  aria-hidden
-                  className="size-3.5 animate-spin rounded-full border-2 border-current border-r-transparent"
-                />
-              ) : null}
-              Entrar como {DEMO_PERSONA_LABELS[persona].label.toLowerCase()}
-            </span>
-            <span className="text-sm text-muted">{DEMO_PERSONA_LABELS[persona].description}</span>
+            {busy === "admin" ? <Spinner /> : null}
+            Entrar como admin
           </button>
-        ))}
+        </p>
       </div>
     </section>
   );

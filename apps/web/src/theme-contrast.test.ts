@@ -69,6 +69,11 @@ describe("theme contrast", () => {
     expect(contrast(token("primary-foreground"), bubble)).toBeGreaterThanOrEqual(4.5);
   });
 
+  it("secondary text in the demo band (text-primary-foreground/85 on primary) stays readable", () => {
+    const text = over(token("primary-foreground"), 0.85, token("primary"));
+    expect(contrast(text, token("primary"))).toBeGreaterThanOrEqual(4.5);
+  });
+
   it.each(["surface", "background"])("form field borders reach 3:1 on %s", (background) => {
     expect(contrast(token("border-strong"), token(background))).toBeGreaterThanOrEqual(3);
   });
