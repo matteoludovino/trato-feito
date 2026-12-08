@@ -20,7 +20,7 @@ export function withUnsubscribe(
     text: `${email.text}\n${line} Descadastrar: ${links.unsubscribe}\nTodas as preferências: ${links.preferences}`,
     html: email.html.replace(
       UNSUBSCRIBE_SLOT,
-      `<p style="font-size:13px;color:#60646c;margin:8px 0 0">${escape(line)} <a href="${escape(links.unsubscribe)}" style="color:#4f46e5">Descadastrar</a> · <a href="${escape(links.preferences)}" style="color:#4f46e5">Preferências de e-mail</a></p>`,
+      `<p style="font-size:13px;color:#5c6862;margin:8px 0 0">${escape(line)} <a href="${escape(links.unsubscribe)}" style="color:#145b4a">Descadastrar</a> · <a href="${escape(links.preferences)}" style="color:#145b4a">Preferências de e-mail</a></p>`,
     ),
   };
 }
@@ -49,18 +49,18 @@ function layout({
     "—",
     footer,
   ].join("\n");
-  const html = `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#f6f7f9;font-family:Arial,Helvetica,sans-serif;color:#1c2024">
+  const html = `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#f7f5ef;font-family:Arial,Helvetica,sans-serif;color:#172c25">
 <div style="max-width:520px;margin:0 auto;padding:32px 24px">
-<p style="font-size:20px;font-weight:bold;margin:0 0 24px">Trato Feito</p>
+<p style="font-size:22px;font-weight:bold;letter-spacing:-0.3px;color:#145b4a;margin:0 0 24px">Trato Feito</p>
 <p style="margin:0 0 16px">${escape(greeting)}</p>
 ${paragraphs.map((paragraph) => `<p style="margin:0 0 16px;line-height:1.5">${escape(paragraph)}</p>`).join("\n")}
 ${
   action
-    ? `<p style="margin:24px 0"><a href="${escape(action.url)}" style="background:#4f46e5;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;display:inline-block">${escape(action.label)}</a></p>
-<p style="font-size:13px;color:#60646c;margin:0 0 16px">Se o botão não abrir, copie este endereço: ${escape(action.url)}</p>`
+    ? `<p style="margin:24px 0"><a href="${escape(action.url)}" style="background:#145b4a;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;display:inline-block">${escape(action.label)}</a></p>
+<p style="font-size:13px;color:#5c6862;margin:0 0 16px">Se o botão não abrir, copie este endereço: ${escape(action.url)}</p>`
     : ""
 }
-<p style="font-size:13px;color:#60646c;margin:32px 0 0;border-top:1px solid #e0e1e6;padding-top:16px">${escape(footer)}</p>
+<p style="font-size:13px;color:#5c6862;margin:32px 0 0;border-top:1px solid #dedcd2;padding-top:16px">${escape(footer)}</p>
 ${UNSUBSCRIBE_SLOT}
 </div></body></html>`;
   return { subject, text, html };
