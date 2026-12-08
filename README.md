@@ -4,8 +4,11 @@ A two-sided marketplace for digital freelance work: clients post projects, freel
 client hires one under a contract split into milestones, payment is held in (simulated) escrow and released
 when each delivery is approved, both sides review each other, and they talk in real time.
 
-> **Status:** feature-complete (nine stages, see the roadmap); the public deploy is next. The interface is
-> in Brazilian Portuguese; code, docs and commits are in English.
+**Live demo: [tratofeito-project.vercel.app](https://tratofeito-project.vercel.app)**. One click opens a demo of
+your own as the client, the freelancer or the admin. The API runs on a free plan that sleeps when idle, so the
+first request can take about a minute.
+
+The interface is in Brazilian Portuguese; code, docs and commits are in English.
 
 ![The one-click demo: approving a delivery, searching without accents, a showcase freelancer's proposal
 arriving, switching to the freelancer's wallet and the demo's inbox](docs/demo.gif)
@@ -143,9 +146,20 @@ npm run dev                          # API on :8040, web on http://localhost:303
 | `docker build -f apps/api/Dockerfile .`            | API image (applies migrations on start)             |
 | `npm run admin:grant -w @trato-feito/api -- EMAIL` | Makes a verified account an admin                   |
 
+## Deploying
+
+- **Database:** Neon (PostgreSQL). The API uses the pooled connection (`DATABASE_URL`); migrations need the
+  direct one (`DIRECT_DATABASE_URL`), since the pooler can't hold the advisory lock `migrate deploy` takes.
+- **API:** Render, from [`render.yaml`](render.yaml) (Docker, free plan, same region as the database). The
+  container applies pending migrations on start. Load the showcase data once with
+  `npm run db:seed -w @trato-feito/api` against the direct URL.
+- **Web:** Vercel, root directory `apps/web`, with `API_ORIGIN` (the API's https URL, for the `/api`
+  rewrite) and `WS_ORIGIN` (its `wss://` origin, for the CSP; browsers open the socket straight to the API).
+  Both are read at build time.
+
 ## Roadmap
 
-1. ✅ Monorepo, NestJS API, Next.js web, CI (minimal deploy pending)
+1. ✅ Monorepo, NestJS API, Next.js web, CI
 2. ✅ Accounts, sessions, email verification, client and freelancer profiles, demo sandboxing
 3. ✅ Projects and proposals
 4. ✅ Contracts, milestones and the simulated escrow ledger
@@ -153,4 +167,4 @@ npm run dev                          # API on :8040, web on http://localhost:303
 6. ✅ Double-blind reviews and reputation
 7. ✅ Search in Portuguese (full text, filters, facets)
 8. ✅ Moderation and email notifications
-9. ✅ One-click demo with simulated activity, end-to-end tests (the public deploy is next)
+9. ✅ One-click demo with simulated activity, end-to-end tests, public deploy
