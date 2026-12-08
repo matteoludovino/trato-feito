@@ -259,7 +259,7 @@ function MyContracts({ role }: { role: "client" | "freelancer" }) {
                 </Link>
                 <span className="block text-sm text-muted">
                   com {contract.other.name} · {money(contract.releasedCents)} de {money(contract.priceCents)}{" "}
-                  pagos
+                  liberados
                 </span>
               </span>
               {contract.waitingOnYou > 0 ? (

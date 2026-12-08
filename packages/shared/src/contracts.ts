@@ -29,7 +29,7 @@ export const MILESTONE_STATUS_LABELS: Record<MilestoneStatus, string> = {
   submitted: "Entregue, aguardando aprovação",
   revision_requested: "Revisão pedida",
   disputed: "Em disputa",
-  released: "Pago",
+  released: "Liberado",
   refunded: "Reembolsado",
   cancelled: "Cancelada",
 };

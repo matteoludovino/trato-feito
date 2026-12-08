@@ -66,12 +66,12 @@ test("deposit, deliver, ask for a revision, deliver again, approve: the freelanc
 
   await client.reload();
   await expect(first.getByRole("button", { name: "Pedir revisão (1 restante)" })).toBeVisible();
-  await first.getByRole("button", { name: "Aprovar e pagar" }).click();
+  await first.getByRole("button", { name: "Aprovar e liberar" }).click();
   const approve = client.getByRole("dialog");
   await expect(approve).toContainText("Carla Dias recebe R$ 2.250");
-  await approve.getByRole("button", { name: "Aprovar e pagar" }).click();
-  await expect(first.getByText("Pago", { exact: true })).toBeVisible();
-  await expect(client.getByText("Pago", { exact: true }).first().locator("..")).toContainText("R$ 2.500");
+  await approve.getByRole("button", { name: "Aprovar e liberar" }).click();
+  await expect(first.getByText("Liberado", { exact: true })).toBeVisible();
+  await expect(client.getByText("Liberado", { exact: true }).first().locator("..")).toContainText("R$ 2.500");
 
   await freelancer.goto("/carteira");
   await expect(freelancer.getByText("R$ 2.250").first()).toBeVisible();

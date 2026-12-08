@@ -15,11 +15,11 @@ test("one click into a demo: approve a delivery, get proposals from the showcase
     .last()
     .click();
   const milestone = page.getByRole("article").filter({ hasText: "Layout no Figma" });
-  await milestone.getByRole("button", { name: "Aprovar e pagar" }).click();
+  await milestone.getByRole("button", { name: "Aprovar e liberar" }).click();
   const approve = page.getByRole("dialog");
   await expect(approve).toContainText("Lívia Prado recebe R$ 900");
-  await approve.getByRole("button", { name: "Aprovar e pagar" }).click();
-  await expect(milestone.getByText("Pago", { exact: true })).toBeVisible();
+  await approve.getByRole("button", { name: "Aprovar e liberar" }).click();
+  await expect(milestone.getByText("Liberado", { exact: true })).toBeVisible();
 
   // The open project gets a proposal from a seeded freelancer some seconds later.
   await page.goto("/painel");

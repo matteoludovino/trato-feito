@@ -10,6 +10,7 @@ import {
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
+import { MONEY_STATE_LABELS, moneyStateOf, StateBadge, StateMarker } from "@/components/money-state";
 import { RequireSession } from "@/components/require-session";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
@@ -22,17 +23,6 @@ import { ReviewSection } from "./review-section";
 export function ContractScreen({ id }: { id: string }) {
   return <RequireSession>{() => <Contract id={id} />}</RequireSession>;
 }
-
-const TONES: Record<MilestoneView["status"], string> = {
-  pending_funding: "bg-warning-soft text-warning",
-  funded: "bg-primary-soft text-accent",
-  submitted: "bg-info-soft text-info",
-  revision_requested: "bg-warning-soft text-warning",
-  disputed: "bg-danger-soft text-danger",
-  released: "bg-success-soft text-success",
-  refunded: "bg-surface-muted text-foreground-soft",
-  cancelled: "bg-surface-muted text-muted",
-};
 
 function Contract({ id }: { id: string }) {
   const {
@@ -89,8 +79,8 @@ function Contract({ id }: { id: string }) {
 
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Total label="Valor do contrato" value={money(contract.priceCents)} />
-        <Total label="Em custódia" value={money(contract.totals.heldCents)} />
-        <Total label="Pago" value={money(contract.totals.releasedCents)} />
+        <Total label="Em custódia" value={money(contract.totals.heldCents)} dot="bg-held" />
+        <Total label="Liberado" value={money(contract.totals.releasedCents)} dot="bg-primary" />
         <Total label="Reembolsado" value={money(contract.totals.refundedCents)} />
       </dl>
 
@@ -98,7 +88,7 @@ function Contract({ id }: { id: string }) {
         Pagamento simulado: nenhum cartão é cobrado. O depósito de cada etapa fica em custódia e só vai para o
         freelancer quando o cliente aprova a entrega, ou sozinho{" "}
         {plural(Math.round(contract.autoReleaseHours / 24), "dia", "dias")} depois dela. O Trato Feito retém{" "}
-        {contract.feeBps / 100}% de cada etapa paga.
+        {contract.feeBps / 100}% de cada etapa liberada.
       </Notice>
 
       {contract.status === "completed" ? <ReviewSection contract={contract} /> : null}
@@ -107,22 +97,36 @@ function Contract({ id }: { id: string }) {
         <h2 id="milestones-heading" className="text-sm font-semibold tracking-wide text-muted uppercase">
           Etapas
         </h2>
-        <ol className="grid gap-4">
-          {contract.milestones.map((milestone) => (
-            <li key={milestone.id}>
-              <Milestone contract={contract} milestone={milestone} />
-            </li>
-          ))}
+        {/* A timeline: each milestone's marker says where its money is, the line joins them in order. */}
+        <ol className="grid">
+          {contract.milestones.map((milestone, index) => {
+            const last = index === contract.milestones.length - 1;
+            return (
+              <li key={milestone.id} className="grid grid-cols-[1.5rem_1fr] gap-x-3 sm:gap-x-4">
+                <div className="flex flex-col items-center">
+                  <span className={`h-5 w-0.5 ${index === 0 ? "" : "bg-border"}`} />
+                  <StateMarker state={moneyStateOf(milestone.status)} />
+                  <span className={`w-0.5 flex-1 ${last ? "" : "bg-border"}`} />
+                </div>
+                <div className={last ? "" : "pb-4"}>
+                  <Milestone contract={contract} milestone={milestone} />
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </section>
     </div>
   );
 }
 
-function Total({ label, value }: { label: string; value: string }) {
+function Total({ label, value, dot }: { label: string; value: string; dot?: string }) {
   return (
     <div className="rounded-2xl border border-border bg-surface p-4 shadow-sm">
-      <dt className="text-sm text-muted">{label}</dt>
+      <dt className="flex items-center gap-1.5 text-sm text-muted">
+        {dot ? <span aria-hidden className={`size-2 rounded-full ${dot}`} /> : null}
+        {label}
+      </dt>
       <dd className="text-lg font-semibold tabular-nums">{value}</dd>
     </div>
   );
@@ -144,6 +148,7 @@ function Milestone({ contract, milestone }: { contract: ContractView; milestone:
   const [retryKey, setRetryKey] = useState("");
 
   const { role, status } = { role: contract.role, status: milestone.status };
+  const state = moneyStateOf(status);
   const active = contract.status === "active";
   const neverDelivered = milestone.submittedAt === null;
   const base = `/milestones/${milestone.id}`;
@@ -204,7 +209,7 @@ function Milestone({ contract, milestone }: { contract: ContractView; milestone:
     if (status === "submitted") {
       actions.push(
         <Button key="approve" onClick={() => ask("approve")}>
-          Aprovar e pagar
+          Aprovar e liberar
         </Button>,
       );
       if (milestone.revisionsLeft > 0) {
@@ -259,9 +264,9 @@ function Milestone({ contract, milestone }: { contract: ContractView; milestone:
       go: () => run(`${base}/fund`, undefined, retryKey),
     },
     approve: {
-      title: "Aprovar a entrega e pagar?",
+      title: "Aprovar a entrega e liberar o pagamento?",
       body: `${contract.freelancer.name} recebe ${money(milestone.payoutCents)} (o valor da etapa menos a taxa de ${money(milestone.feeCents)}). Não dá para desfazer.`,
-      action: "Aprovar e pagar",
+      action: "Aprovar e liberar",
       go: () => run(`${base}/approve`, undefined, retryKey),
     },
     cancel: {
@@ -317,15 +322,21 @@ function Milestone({ contract, milestone }: { contract: ContractView; milestone:
           </h3>
           <p className="text-sm text-muted tabular-nums">
             {money(milestone.amountCents)}
+            {state === "closed" ? "" : ` · ${MONEY_STATE_LABELS[state].toLowerCase()}`}
             {role !== "client" ? ` · você recebe ${money(milestone.payoutCents)}` : ""}
           </p>
         </div>
-        <span className={`rounded-full px-2.5 py-0.5 text-sm font-medium ${TONES[status]}`}>
+        <StateBadge state={state} danger={status === "disputed"}>
           {MILESTONE_STATUS_LABELS[status]}
-        </span>
+        </StateBadge>
       </header>
 
       <Timeline milestone={milestone} />
+      {active && role === "client" && status === "submitted" ? (
+        <p className="text-sm font-medium text-foreground">
+          Revise a entrega: aprove para liberar o pagamento ou peça uma revisão.
+        </p>
+      ) : null}
       {failure ? <Notice tone="error">{failure}</Notice> : null}
       {actions.length > 0 ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
 

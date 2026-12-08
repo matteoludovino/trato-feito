@@ -37,7 +37,7 @@ export function ExampleContract() {
                 <span className="font-medium text-foreground tabular-nums sm:text-left">
                   {money(milestone.cents)}
                 </span>
-                <span className="col-span-2 sm:col-span-1">
+                <span className="col-span-2 whitespace-nowrap sm:col-span-1">
                   <StateBadge state={milestone.state} />
                 </span>
               </div>
