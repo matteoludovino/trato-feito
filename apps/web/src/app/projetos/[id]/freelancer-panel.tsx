@@ -69,6 +69,12 @@ export function FreelancerPanel({ project }: { project: ProjectDetail }) {
           </ButtonLink>
         ) : null}
         {proposal.status === "submitted" && open ? (
+          <p className="text-sm text-foreground-soft">
+            Proposta enviada. O cliente compara as propostas e responde por aqui; até lá, você pode alterar ou
+            retirar a sua.
+          </p>
+        ) : null}
+        {proposal.status === "submitted" && open ? (
           <div className="flex flex-wrap gap-2">
             <Button variant="secondary" onClick={() => setEditing(true)}>
               Alterar
