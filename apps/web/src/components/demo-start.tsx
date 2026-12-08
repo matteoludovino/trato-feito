@@ -10,13 +10,13 @@ export function DemoStart() {
   return (
     <section
       aria-labelledby="demo-title"
-      className="grid gap-4 rounded-2xl border border-indigo-100 bg-indigo-50/60 p-5"
+      className="grid gap-4 rounded-2xl border border-primary-border bg-primary-soft p-5"
     >
       <div className="grid gap-1">
-        <h2 id="demo-title" className="text-lg font-semibold text-stone-900">
+        <h2 id="demo-title" className="text-lg font-semibold text-foreground">
           Experimente agora, sem cadastro
         </h2>
-        <p className="text-sm text-stone-700">
+        <p className="text-sm text-foreground-soft">
           Uma demonstração só sua, com um contrato em andamento e freelancers da vitrine respondendo. Nenhum
           e-mail é enviado de verdade, e tudo some em 24 horas.
         </p>
@@ -30,9 +30,9 @@ export function DemoStart() {
             onClick={() => enter(persona)}
             disabled={busy !== null}
             aria-busy={busy === persona || undefined}
-            className="grid gap-1 rounded-xl border border-stone-200 bg-white p-4 text-left shadow-xs transition hover:border-indigo-300 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:opacity-70"
+            className="grid gap-1 rounded-xl border border-border bg-surface p-4 text-left shadow-xs transition hover:border-primary-border hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-70"
           >
-            <span className="flex items-center gap-2 font-semibold text-indigo-700">
+            <span className="flex items-center gap-2 font-semibold text-accent">
               {busy === persona ? (
                 <span
                   aria-hidden
@@ -41,7 +41,7 @@ export function DemoStart() {
               ) : null}
               Entrar como {DEMO_PERSONA_LABELS[persona].label.toLowerCase()}
             </span>
-            <span className="text-sm text-stone-600">{DEMO_PERSONA_LABELS[persona].description}</span>
+            <span className="text-sm text-muted">{DEMO_PERSONA_LABELS[persona].description}</span>
           </button>
         ))}
       </div>

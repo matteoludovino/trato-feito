@@ -43,12 +43,12 @@ async function Project({ params }: { params: PageProps<"/projetos/[id]">["params
     <div className="grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-start">
       <article className="grid gap-6">
         <div className="grid gap-2">
-          <p className="text-sm font-medium text-indigo-700">{PROJECT_STATUS_LABELS[project.status]}</p>
+          <p className="text-sm font-medium text-accent">{PROJECT_STATUS_LABELS[project.status]}</p>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{project.title}</h1>
-          <p className="text-sm text-stone-500">
+          <p className="text-sm text-muted">
             <Link
               href={`/clientes/${project.client.id}`}
-              className="font-medium text-stone-700 hover:underline"
+              className="font-medium text-foreground-soft hover:underline"
             >
               {project.client.company ?? project.client.name}
             </Link>{" "}
@@ -56,22 +56,25 @@ async function Project({ params }: { params: PageProps<"/projetos/[id]">["params
             {project.publishedAt ? ` · publicado ${ago(project.publishedAt)}` : ""}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-stone-200 bg-white p-4 text-sm shadow-sm">
+        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-surface p-4 text-sm shadow-sm">
           <span>
             Orçamento:{" "}
             <strong className="font-semibold">
               {budget(project.budgetMinCents, project.budgetMaxCents)}
             </strong>
           </span>
-          <span className="text-stone-500">preço fechado, pago por etapas</span>
+          <span className="text-muted">preço fechado, pago por etapas</span>
         </div>
         <Section title="Descrição">
-          <p className="leading-relaxed whitespace-pre-line text-stone-800">{project.description}</p>
+          <p className="leading-relaxed whitespace-pre-line text-foreground">{project.description}</p>
         </Section>
         <Section title="Habilidades">
           <ul className="flex flex-wrap gap-1.5">
             {project.skills.map((skill) => (
-              <li key={skill} className="rounded-full bg-stone-100 px-3 py-1 text-sm text-stone-700">
+              <li
+                key={skill}
+                className="rounded-full bg-surface-muted px-3 py-1 text-sm text-foreground-soft"
+              >
                 {skillLabel(skill)}
               </li>
             ))}
@@ -96,8 +99,8 @@ async function Project({ params }: { params: PageProps<"/projetos/[id]">["params
 
 function OwnerActions({ project }: { project: ProjectDetail }) {
   return (
-    <div className="grid gap-2 rounded-2xl border border-stone-200 bg-white p-5 text-sm text-stone-600 shadow-sm">
-      <p className="font-medium text-stone-900">Este projeto é seu.</p>
+    <div className="grid gap-2 rounded-2xl border border-border bg-surface p-5 text-sm text-muted shadow-sm">
+      <p className="font-medium text-foreground">Este projeto é seu.</p>
       <p>
         {project.status === "draft"
           ? "É um rascunho: só você o vê. Publique para receber propostas."
@@ -108,10 +111,7 @@ function OwnerActions({ project }: { project: ProjectDetail }) {
               : "Este projeto foi encerrado."}
       </p>
       {project.contractId ? (
-        <Link
-          href={`/contratos/${project.contractId}`}
-          className="font-medium text-indigo-700 hover:underline"
-        >
+        <Link href={`/contratos/${project.contractId}`} className="font-medium text-accent hover:underline">
           Ver contrato →
         </Link>
       ) : null}

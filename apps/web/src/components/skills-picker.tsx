@@ -22,17 +22,17 @@ export function SkillsPicker({
 
   return (
     <fieldset className="grid gap-3" aria-describedby="skills-status">
-      <legend className="mb-1.5 text-sm font-medium text-stone-800">Habilidades</legend>
+      <legend className="mb-1.5 text-sm font-medium text-foreground">Habilidades</legend>
       {groups.map((group) => (
         <div key={group.slug} className="grid gap-1.5">
-          <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">{group.label}</p>
+          <p className="text-xs font-medium tracking-wide text-muted uppercase">{group.label}</p>
           <div className="flex flex-wrap gap-1.5">
             {SKILLS.filter((skill) => skill.category === group.slug).map((skill) => {
               const checked = value.includes(skill.slug);
               return (
                 <label
                   key={skill.slug}
-                  className="cursor-pointer rounded-full border border-stone-300 bg-white px-3 py-1 text-sm text-stone-700 transition select-none has-checked:border-indigo-600 has-checked:bg-indigo-50 has-checked:text-indigo-800 has-focus-visible:outline-2 has-focus-visible:outline-indigo-600 has-disabled:opacity-50"
+                  className="cursor-pointer rounded-full border border-border-strong bg-surface px-3 py-1 text-sm text-foreground-soft transition select-none has-checked:border-primary has-checked:bg-primary-soft has-checked:text-accent has-focus-visible:outline-2 has-focus-visible:outline-ring has-disabled:opacity-50"
                 >
                   <input
                     type="checkbox"
@@ -48,7 +48,7 @@ export function SkillsPicker({
           </div>
         </div>
       ))}
-      <p id="skills-status" className={`text-sm ${error ? "text-red-700" : "text-stone-500"}`}>
+      <p id="skills-status" className={`text-sm ${error ? "text-danger" : "text-muted"}`}>
         {error ?? `${value.length} de até ${max} escolhidas.`}
       </p>
     </fieldset>

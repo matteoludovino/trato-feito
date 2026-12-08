@@ -176,7 +176,7 @@ function Chat({ id, meId }: { id: string; meId: string }) {
     }
   }
 
-  if (isPending) return <div aria-busy className="h-96 animate-pulse rounded-2xl bg-stone-200/70" />;
+  if (isPending) return <div aria-busy className="h-96 animate-pulse rounded-2xl bg-surface-strong" />;
   if (error || !conversation) {
     return (
       <Notice tone="error">
@@ -193,14 +193,14 @@ function Chat({ id, meId }: { id: string; meId: string }) {
   return (
     <section
       aria-label={`Conversa com ${conversation.other.name}`}
-      className="flex h-[calc(100dvh-10rem)] min-h-[28rem] flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+      className="flex h-[calc(100dvh-10rem)] min-h-[28rem] flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm"
     >
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
         <div className="grid">
           <h1 className="font-semibold">{conversation.other.name}</h1>
           <Link
             href={`/projetos/${conversation.project.id}`}
-            className="truncate text-sm text-stone-500 hover:underline"
+            className="truncate text-sm text-muted hover:underline"
           >
             {conversation.project.title}
           </Link>
@@ -209,15 +209,15 @@ function Chat({ id, meId }: { id: string; meId: string }) {
           {conversation.contractId ? (
             <Link
               href={`/contratos/${conversation.contractId}`}
-              className="font-medium text-indigo-700 hover:underline"
+              className="font-medium text-accent hover:underline"
             >
               Ver contrato
             </Link>
           ) : null}
-          <span className="flex items-center gap-1.5 text-stone-500" role="status">
+          <span className="flex items-center gap-1.5 text-muted" role="status">
             <span
               aria-hidden
-              className={`size-2 rounded-full ${connection === "live" ? "bg-emerald-500" : connection === "connecting" ? "animate-pulse bg-amber-500" : "bg-stone-400"}`}
+              className={`size-2 rounded-full ${connection === "live" ? "bg-success" : connection === "connecting" ? "animate-pulse bg-held" : "bg-subtle"}`}
             />
             {connection === "live"
               ? "Ao vivo"
@@ -244,7 +244,7 @@ function Chat({ id, meId }: { id: string; meId: string }) {
           </div>
         ) : null}
         {conversation.messages.length === 0 && waiting.length === 0 ? (
-          <p className="py-10 text-center text-sm text-stone-500">
+          <p className="py-10 text-center text-sm text-muted">
             Nenhuma mensagem ainda. Tire dúvidas, combine detalhes: tudo fica registrado aqui.
           </p>
         ) : null}
@@ -266,25 +266,25 @@ function Chat({ id, meId }: { id: string; meId: string }) {
           ))}
           {waiting.map((item) => (
             <li key={item.clientId} className="flex flex-col items-end gap-0.5">
-              <p className="max-w-[80%] rounded-2xl bg-indigo-600/70 px-3 py-2 whitespace-pre-wrap text-white">
+              <p className="max-w-[80%] rounded-2xl bg-primary/85 px-3 py-2 whitespace-pre-wrap text-primary-foreground">
                 {item.body}
               </p>
               {item.failed ? (
                 <button
                   type="button"
                   onClick={() => send(item)}
-                  className="text-xs font-medium text-red-700 hover:underline"
+                  className="text-xs font-medium text-danger hover:underline"
                 >
                   Não enviada. Tentar de novo
                 </button>
               ) : (
-                <span className="text-xs text-stone-500">Enviando…</span>
+                <span className="text-xs text-muted">Enviando…</span>
               )}
             </li>
           ))}
         </ol>
         {typing ? (
-          <p className="mt-2 text-sm text-stone-500" aria-live="polite">
+          <p className="mt-2 text-sm text-muted" aria-live="polite">
             {conversation.other.name.split(" ")[0]} está digitando…
           </p>
         ) : null}
@@ -295,7 +295,7 @@ function Chat({ id, meId }: { id: string; meId: string }) {
           event.preventDefault();
           submit();
         }}
-        className="grid gap-2 border-t border-stone-100 p-3"
+        className="grid gap-2 border-t border-border p-3"
       >
         {liveWarning || warning ? <Notice tone="info">{WARNING}</Notice> : null}
         <div className="flex items-end gap-2">
@@ -310,13 +310,13 @@ function Chat({ id, meId }: { id: string; meId: string }) {
             onKeyDown={onKeyDown}
             maxLength={4000}
             placeholder="Escreva uma mensagem"
-            className="field-sizing-content max-h-40 min-h-10 flex-1 resize-none rounded-lg border border-stone-300 px-3 py-2 outline-none focus:border-indigo-500 focus:ring-3 focus:ring-indigo-500/20"
+            className="field-sizing-content max-h-40 min-h-10 flex-1 resize-none rounded-lg border border-border-strong px-3 py-2 outline-none focus:border-ring focus:ring-3 focus:ring-ring/20"
           />
           <Button type="submit" disabled={!draft.trim()}>
             Enviar
           </Button>
         </div>
-        <p className="text-xs text-stone-500">Enter envia; Shift+Enter quebra a linha.</p>
+        <p className="text-xs text-muted">Enter envia; Shift+Enter quebra a linha.</p>
       </form>
     </section>
   );
@@ -338,12 +338,12 @@ function Bubble({
       className={`group flex flex-col gap-0.5 ${mine ? "items-end" : "items-start"} ${firstOfGroup ? "mt-2" : ""}`}
     >
       <p
-        className={`max-w-[80%] rounded-2xl px-3 py-2 whitespace-pre-wrap break-words ${mine ? "bg-indigo-600 text-white" : "bg-stone-100 text-stone-900"}`}
+        className={`max-w-[80%] rounded-2xl px-3 py-2 whitespace-pre-wrap break-words ${mine ? "bg-primary text-primary-foreground" : "bg-surface-muted text-foreground"}`}
         title={dateTime(message.createdAt)}
       >
         {message.body}
       </p>
-      {receipt ? <span className="text-xs text-stone-500">{receipt}</span> : null}
+      {receipt ? <span className="text-xs text-muted">{receipt}</span> : null}
       {mine ? null : (
         // Always there on touch screens; on wider ones, on hover or keyboard focus.
         <ReportButton

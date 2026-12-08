@@ -30,7 +30,7 @@ function DashboardFor({ me }: { me: Me }) {
     <main className="mx-auto grid max-w-5xl gap-6 px-4 py-10">
       <div className="grid gap-1">
         <h1 className="text-2xl font-semibold tracking-tight">Olá, {firstName}!</h1>
-        <p className="text-stone-600">
+        <p className="text-muted">
           {mode === "client"
             ? "Você está no modo Contratar: publique projetos e escolha propostas."
             : "Você está no modo Trabalhar: encontre projetos e envie propostas."}
@@ -43,7 +43,7 @@ function DashboardFor({ me }: { me: Me }) {
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-3 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+    <section className="grid gap-3 rounded-2xl border border-border bg-surface p-6 shadow-sm">
       <h2 className="text-lg font-semibold">{title}</h2>
       {children}
     </section>
@@ -56,7 +56,7 @@ function ClientSide({ me }: { me: Me }) {
       <Card title="Seu perfil de cliente">
         {me.client ? (
           <>
-            <p className="text-stone-700">
+            <p className="text-foreground-soft">
               {me.client.company ?? "Pessoa física"}
               {me.client.city ? ` · ${me.client.city}${me.client.state ? `/${me.client.state}` : ""}` : ""}
             </p>
@@ -71,7 +71,7 @@ function ClientSide({ me }: { me: Me }) {
           </>
         ) : (
           <>
-            <p className="text-stone-600">
+            <p className="text-muted">
               Conte quem está contratando: ajuda os freelancers a confiar no seu projeto.
             </p>
             <ButtonLink href="/perfil/editar#cliente" className="justify-self-start">
@@ -98,8 +98,8 @@ function FreelancerSide({ me }: { me: Me }) {
         {profile ? (
           <>
             <div className="grid gap-1">
-              <p className="font-medium text-stone-900">{profile.headline}</p>
-              <p className="text-sm text-stone-600">
+              <p className="font-medium text-foreground">{profile.headline}</p>
+              <p className="text-sm text-muted">
                 {categoryLabel(profile.category)} · projetos a partir de {formatBRL(profile.minBudgetCents)} ·{" "}
                 {profile.available ? "disponível" : "agenda cheia"}
               </p>
@@ -115,7 +115,7 @@ function FreelancerSide({ me }: { me: Me }) {
           </>
         ) : (
           <>
-            <p className="text-stone-600">
+            <p className="text-muted">
               Monte seu perfil para aparecer na busca e enviar propostas: o que você faz, suas habilidades e a
               partir de quanto você trabalha.
             </p>
@@ -147,8 +147,8 @@ function ListState({
   empty: React.ReactNode;
   children?: React.ReactNode;
 }) {
-  if (error) return <p className="text-sm text-red-700">Não foi possível carregar. Recarregue a página.</p>;
-  return children ?? <div className="text-stone-600">{empty}</div>;
+  if (error) return <p className="text-sm text-danger">Não foi possível carregar. Recarregue a página.</p>;
+  return children ?? <div className="text-muted">{empty}</div>;
 }
 
 function MyProjects() {
@@ -156,7 +156,7 @@ function MyProjects() {
     queryKey: ["me", "projects"],
     queryFn: () => api<ProjectSummary[]>("/me/projects"),
   });
-  if (isPending) return <div aria-busy className="h-16 animate-pulse rounded-lg bg-stone-100" />;
+  if (isPending) return <div aria-busy className="h-16 animate-pulse rounded-lg bg-surface-muted" />;
   return (
     <ListState
       error={isError}
@@ -171,13 +171,13 @@ function MyProjects() {
     >
       {data && data.length > 0 ? (
         <div className="grid gap-3">
-          <ul className="grid divide-y divide-stone-100">
+          <ul className="grid divide-y divide-border">
             {data.map((project) => (
               <li key={project.id} className="flex flex-wrap items-baseline justify-between gap-2 py-2">
-                <Link href={`/projetos/${project.id}`} className="font-medium hover:text-indigo-700">
+                <Link href={`/projetos/${project.id}`} className="font-medium hover:text-accent">
                   {project.title}
                 </Link>
-                <span className="text-sm text-stone-500">
+                <span className="text-sm text-muted">
                   {PROJECT_STATUS_LABELS[project.status]}
                   {project.status === "open"
                     ? ` · ${plural(project.proposalCount, "proposta", "propostas")}`
@@ -200,7 +200,7 @@ function MyProposals() {
     queryKey: ["me", "proposals"],
     queryFn: () => api<MyProposal[]>("/me/proposals"),
   });
-  if (isPending) return <div aria-busy className="h-16 animate-pulse rounded-lg bg-stone-100" />;
+  if (isPending) return <div aria-busy className="h-16 animate-pulse rounded-lg bg-surface-muted" />;
   return (
     <ListState
       error={isError}
@@ -214,13 +214,13 @@ function MyProposals() {
       }
     >
       {data && data.length > 0 ? (
-        <ul className="grid divide-y divide-stone-100">
+        <ul className="grid divide-y divide-border">
           {data.map((proposal) => (
             <li key={proposal.id} className="flex flex-wrap items-baseline justify-between gap-2 py-2">
-              <Link href={`/projetos/${proposal.project.id}`} className="font-medium hover:text-indigo-700">
+              <Link href={`/projetos/${proposal.project.id}`} className="font-medium hover:text-accent">
                 {proposal.project.title}
               </Link>
-              <span className="text-sm text-stone-500">
+              <span className="text-sm text-muted">
                 {money(proposal.priceCents)} · {PROPOSAL_STATUS_LABELS[proposal.status]}
               </span>
             </li>
@@ -236,7 +236,7 @@ function MyContracts({ role }: { role: "client" | "freelancer" }) {
     queryKey: ["me", "contracts"],
     queryFn: () => api<ContractSummary[]>("/me/contracts"),
   });
-  if (isPending) return <div aria-busy className="h-16 animate-pulse rounded-lg bg-stone-100" />;
+  if (isPending) return <div aria-busy className="h-16 animate-pulse rounded-lg bg-surface-muted" />;
   const mine = data?.filter((contract) => contract.role === role) ?? [];
   return (
     <ListState
@@ -250,24 +250,24 @@ function MyContracts({ role }: { role: "client" | "freelancer" }) {
       }
     >
       {mine.length > 0 ? (
-        <ul className="grid divide-y divide-stone-100">
+        <ul className="grid divide-y divide-border">
           {mine.map((contract) => (
             <li key={contract.id} className="flex flex-wrap items-baseline justify-between gap-2 py-2">
               <span>
-                <Link href={`/contratos/${contract.id}`} className="font-medium hover:text-indigo-700">
+                <Link href={`/contratos/${contract.id}`} className="font-medium hover:text-accent">
                   {contract.project.title}
                 </Link>
-                <span className="block text-sm text-stone-500">
+                <span className="block text-sm text-muted">
                   com {contract.other.name} · {money(contract.releasedCents)} de {money(contract.priceCents)}{" "}
                   pagos
                 </span>
               </span>
               {contract.waitingOnYou > 0 ? (
-                <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-sm font-medium text-amber-900">
+                <span className="rounded-full bg-warning-soft px-2.5 py-0.5 text-sm font-medium text-warning">
                   {plural(contract.waitingOnYou, "etapa espera você", "etapas esperam você")}
                 </span>
               ) : (
-                <span className="text-sm text-stone-500">{CONTRACT_STATUS_LABELS[contract.status]}</span>
+                <span className="text-sm text-muted">{CONTRACT_STATUS_LABELS[contract.status]}</span>
               )}
             </li>
           ))}

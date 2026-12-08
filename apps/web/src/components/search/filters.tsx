@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 export const control =
-  "w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm shadow-xs focus:border-indigo-500 focus:ring-3 focus:ring-indigo-500/20 focus:outline-none";
+  "w-full rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm shadow-xs focus:border-ring focus:ring-3 focus:ring-ring/20 focus:outline-none";
 
 /**
  * The words and the order, above the results. "Relevance" is the empty choice: the API then orders by
@@ -49,7 +49,7 @@ export function SearchBar({
           ))}
         </select>
       </label>
-      <button className="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-500">
+      <button className="rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary-hover">
         Buscar
       </button>
     </div>
@@ -58,7 +58,7 @@ export function SearchBar({
 
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <label className="grid gap-1.5 text-sm font-medium text-stone-800">
+    <label className="grid gap-1.5 text-sm font-medium text-foreground">
       {label}
       {children}
     </label>
@@ -99,26 +99,26 @@ export function SkillFilter({ selected, facets }: { selected: string[]; facets: 
   const full = selected.length >= MAX_SKILLS;
   return (
     <fieldset className="grid gap-1.5">
-      <legend className="mb-1.5 text-sm font-medium text-stone-800">Habilidades</legend>
-      {shown.length === 0 ? <p className="text-sm text-stone-500">Nenhuma nestes resultados.</p> : null}
+      <legend className="mb-1.5 text-sm font-medium text-foreground">Habilidades</legend>
+      {shown.length === 0 ? <p className="text-sm text-muted">Nenhuma nestes resultados.</p> : null}
       {shown.map((skill) => {
         const checked = selected.includes(skill);
         return (
-          <label key={skill} className="flex items-center gap-2 text-sm text-stone-700">
+          <label key={skill} className="flex items-center gap-2 text-sm text-foreground-soft">
             <input
               type="checkbox"
               name="skills"
               value={skill}
               defaultChecked={checked}
               disabled={full && !checked}
-              className="size-4 rounded border-stone-300 accent-indigo-600"
+              className="size-4 rounded border-border-strong accent-primary"
             />
             <span className="flex-1">{skillLabel(skill)}</span>
-            <span className="text-stone-400 tabular-nums">{counts.get(skill) ?? 0}</span>
+            <span className="text-subtle tabular-nums">{counts.get(skill) ?? 0}</span>
           </label>
         );
       })}
-      {full ? <p className="text-xs text-stone-500">Até {MAX_SKILLS} habilidades por busca.</p> : null}
+      {full ? <p className="text-xs text-muted">Até {MAX_SKILLS} habilidades por busca.</p> : null}
     </fieldset>
   );
 }
@@ -126,10 +126,10 @@ export function SkillFilter({ selected, facets }: { selected: string[]; facets: 
 export function ApplyButton({ clear }: { clear: string }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <button className="rounded-lg bg-stone-900 px-3 py-2 text-sm font-medium text-white hover:bg-stone-700">
+      <button className="rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary-hover">
         Aplicar
       </button>
-      <Link href={clear} className="text-sm text-stone-600 hover:text-stone-900 hover:underline">
+      <Link href={clear} className="text-sm text-muted hover:text-foreground hover:underline">
         Limpar filtros
       </Link>
     </div>
@@ -149,8 +149,8 @@ export function ResultCount({
   q?: string;
 }) {
   return (
-    <p className="text-sm text-stone-600" aria-live="polite">
-      <span className="font-medium text-stone-900">{total.toLocaleString("pt-BR")}</span>{" "}
+    <p className="text-sm text-muted" aria-live="polite">
+      <span className="font-medium text-foreground">{total.toLocaleString("pt-BR")}</span>{" "}
       {total === 1 ? one : many}
       {q ? <> para “{q}”</> : null}
     </p>
@@ -163,7 +163,7 @@ export function Pager({ base, query, next }: { base: string; query: URLSearchPar
   first.delete("cursor");
   const following = new URLSearchParams(first);
   if (next) following.set("cursor", next);
-  const link = "text-sm font-medium text-indigo-700 hover:underline";
+  const link = "text-sm font-medium text-accent hover:underline";
   if (!query.has("cursor") && !next) return null;
   return (
     <nav className="flex gap-4" aria-label="Páginas">
@@ -183,11 +183,11 @@ export function Pager({ base, query, next }: { base: string; query: URLSearchPar
 
 export function EmptyResults({ clear }: { clear: string }) {
   return (
-    <div className="grid justify-items-center gap-2 rounded-2xl border border-dashed border-stone-300 p-8 text-center text-stone-600">
+    <div className="grid justify-items-center gap-2 rounded-2xl border border-dashed border-border-strong p-8 text-center text-muted">
       <p>Nada encontrado com essa busca.</p>
       <p className="text-sm">
         Tente outras palavras ou menos filtros, ou{" "}
-        <Link href={clear} className="font-medium text-indigo-700 hover:underline">
+        <Link href={clear} className="font-medium text-accent hover:underline">
           veja tudo
         </Link>
         .
@@ -198,9 +198,9 @@ export function EmptyResults({ clear }: { clear: string }) {
 
 export function InvalidFilters({ clear }: { clear: string }) {
   return (
-    <div className="grid justify-items-center gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-8 text-center text-amber-900">
+    <div className="grid justify-items-center gap-2 rounded-2xl border border-warning-border bg-warning-soft p-8 text-center text-warning">
       <p>Alguns filtros do endereço não são válidos.</p>
-      <Link href={clear} className="text-sm font-medium text-indigo-700 hover:underline">
+      <Link href={clear} className="text-sm font-medium text-accent hover:underline">
         Começar uma busca nova
       </Link>
     </div>
@@ -210,10 +210,10 @@ export function InvalidFilters({ clear }: { clear: string }) {
 export function ResultsSkeleton() {
   return (
     <div aria-busy className="grid gap-4 md:grid-cols-[15rem_1fr]">
-      <div className="hidden h-80 animate-pulse rounded-2xl bg-stone-200/70 md:block" />
+      <div className="hidden h-80 animate-pulse rounded-2xl bg-surface-strong md:block" />
       <div className="grid content-start gap-4">
         {[0, 1, 2].map((n) => (
-          <div key={n} className="h-36 animate-pulse rounded-2xl bg-stone-200/70" />
+          <div key={n} className="h-36 animate-pulse rounded-2xl bg-surface-strong" />
         ))}
       </div>
     </div>

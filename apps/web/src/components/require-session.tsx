@@ -16,8 +16,8 @@ export function RequireSession({ children }: { children: (me: Me) => ReactNode }
         <Notice tone="error">Não foi possível falar com o servidor. Recarregue a página em instantes.</Notice>
       ) : (
         <div aria-busy className="grid gap-4">
-          <div className="h-8 w-64 animate-pulse rounded bg-stone-200" />
-          <div className="h-40 animate-pulse rounded-2xl bg-stone-200/70" />
+          <div className="h-8 w-64 animate-pulse rounded bg-surface-strong" />
+          <div className="h-40 animate-pulse rounded-2xl bg-surface-strong" />
         </div>
       )}
     </main>

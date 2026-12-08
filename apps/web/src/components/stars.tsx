@@ -7,7 +7,7 @@ export function Stars({ rating, size = "text-base" }: { rating: number; size?: s
   return (
     <span className={`${size} tracking-tight`} aria-label={`${rating} de 5 estrelas`} role="img">
       {[1, 2, 3, 4, 5].map((n) => (
-        <span key={n} aria-hidden className={n <= Math.round(rating) ? "text-amber-500" : "text-stone-300"}>
+        <span key={n} aria-hidden className={n <= Math.round(rating) ? "text-held" : "text-border-strong"}>
           ★
         </span>
       ))}
@@ -18,13 +18,13 @@ export function Stars({ rating, size = "text-base" }: { rating: number; size?: s
 /** "★ 4,8 · 12 avaliações", or "Sem avaliações ainda". */
 export function ReputationLine({ reputation }: { reputation: Reputation }) {
   if (reputation.count === 0 || reputation.average === null) {
-    return <span className="text-stone-500">Sem avaliações ainda</span>;
+    return <span className="text-muted">Sem avaliações ainda</span>;
   }
   return (
     <span className="inline-flex items-center gap-1.5">
       <Stars rating={reputation.average} size="text-sm" />
-      <span className="font-medium text-stone-800">{reputation.average.toLocaleString("pt-BR")}</span>
-      <span className="text-stone-500">
+      <span className="font-medium text-foreground">{reputation.average.toLocaleString("pt-BR")}</span>
+      <span className="text-muted">
         · {reputation.count} {reputation.count === 1 ? "avaliação" : "avaliações"}
       </span>
     </span>
@@ -45,12 +45,12 @@ export function StarInput({
 }) {
   return (
     <fieldset className="grid gap-1.5">
-      <legend className="mb-1 text-sm font-medium text-stone-800">Nota</legend>
+      <legend className="mb-1 text-sm font-medium text-foreground">Nota</legend>
       <div className="flex items-center gap-1">
         {[1, 2, 3, 4, 5].map((n) => (
           <label
             key={n}
-            className="cursor-pointer text-3xl leading-none has-focus-visible:outline-2 has-focus-visible:outline-indigo-600"
+            className="cursor-pointer text-3xl leading-none has-focus-visible:outline-2 has-focus-visible:outline-ring"
           >
             <input
               type="radio"
@@ -61,17 +61,14 @@ export function StarInput({
               className="sr-only"
               aria-label={`${n} — ${LABELS[n]}`}
             />
-            <span
-              aria-hidden
-              className={n <= value ? "text-amber-500" : "text-stone-300 hover:text-amber-300"}
-            >
+            <span aria-hidden className={n <= value ? "text-held" : "text-border-strong hover:text-held/70"}>
               ★
             </span>
           </label>
         ))}
-        <span className="ml-2 text-sm text-stone-600">{value ? LABELS[value] : ""}</span>
+        <span className="ml-2 text-sm text-muted">{value ? LABELS[value] : ""}</span>
       </div>
-      {error ? <p className="text-sm text-red-700">{error}</p> : null}
+      {error ? <p className="text-sm text-danger">{error}</p> : null}
     </fieldset>
   );
 }

@@ -33,20 +33,20 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="border-b border-stone-200 bg-white/80 backdrop-blur">
+    <header className="border-b border-border bg-background/85 backdrop-blur">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 px-4 py-2 sm:h-14 sm:flex-nowrap sm:py-0">
         <Link href={me ? "/painel" : "/"} className="text-lg font-semibold tracking-tight">
           Trato Feito
         </Link>
         {me ? (
-          <div role="group" aria-label="Modo" className="hidden rounded-lg bg-stone-100 p-0.5 sm:flex">
+          <div role="group" aria-label="Modo" className="hidden rounded-lg bg-surface-muted p-0.5 sm:flex">
             {MODES.map((option) => (
               <button
                 key={option.mode}
                 type="button"
                 aria-pressed={mode === option.mode}
                 onClick={() => setMode(option.mode)}
-                className="rounded-md px-3 py-1 text-sm text-stone-600 aria-pressed:bg-white aria-pressed:font-medium aria-pressed:text-stone-900 aria-pressed:shadow-xs"
+                className="rounded-md px-3 py-1 text-sm text-muted aria-pressed:bg-surface aria-pressed:font-medium aria-pressed:text-foreground aria-pressed:shadow-xs"
               >
                 {option.label}
               </button>
@@ -58,15 +58,15 @@ export function SiteHeader() {
           aria-label="Principal"
           className="order-last flex basis-full items-center gap-4 pt-1 pb-1 sm:order-none sm:basis-auto sm:p-0"
         >
-          <Link href="/projetos" className="text-sm text-stone-700 hover:text-stone-900">
+          <Link href="/projetos" className="text-sm text-foreground-soft hover:text-foreground">
             Projetos
           </Link>
-          <Link href="/freelancers" className="text-sm text-stone-700 hover:text-stone-900">
+          <Link href="/freelancers" className="text-sm text-foreground-soft hover:text-foreground">
             Freelancers
           </Link>
           {me ? <MessagesLink /> : null}
           {me?.role === "admin" ? (
-            <Link href="/admin" className="text-sm text-stone-700 hover:text-stone-900">
+            <Link href="/admin" className="text-sm text-foreground-soft hover:text-foreground">
               Admin
             </Link>
           ) : null}
@@ -76,7 +76,7 @@ export function SiteHeader() {
             <>
               <Link
                 href="/perfil/editar"
-                className="hidden text-sm text-stone-700 hover:text-stone-900 sm:block"
+                className="hidden text-sm text-foreground-soft hover:text-foreground sm:block"
               >
                 {me.name}
               </Link>
@@ -95,14 +95,14 @@ export function SiteHeader() {
         </nav>
       </div>
       {me ? (
-        <div role="group" aria-label="Modo" className="flex border-t border-stone-100 sm:hidden">
+        <div role="group" aria-label="Modo" className="flex border-t border-border sm:hidden">
           {MODES.map((option) => (
             <button
               key={option.mode}
               type="button"
               aria-pressed={mode === option.mode}
               onClick={() => setMode(option.mode)}
-              className="flex-1 py-2 text-sm text-stone-600 aria-pressed:font-medium aria-pressed:text-indigo-700 aria-pressed:shadow-[inset_0_-2px] aria-pressed:shadow-indigo-600"
+              className="flex-1 py-2 text-sm text-muted aria-pressed:font-medium aria-pressed:text-accent aria-pressed:shadow-[inset_0_-2px] aria-pressed:shadow-primary"
             >
               {option.label}
             </button>
@@ -122,10 +122,13 @@ function MessagesLink() {
   });
   const unread = data?.total ?? 0;
   return (
-    <Link href="/mensagens" className="flex items-center gap-1.5 text-sm text-stone-700 hover:text-stone-900">
+    <Link
+      href="/mensagens"
+      className="flex items-center gap-1.5 text-sm text-foreground-soft hover:text-foreground"
+    >
       Mensagens
       {unread > 0 ? (
-        <span className="rounded-full bg-indigo-600 px-1.5 text-xs font-semibold text-white">
+        <span className="rounded-full bg-primary px-1.5 text-xs font-semibold text-primary-foreground">
           {unread}
           <span className="sr-only"> não lidas</span>
         </span>

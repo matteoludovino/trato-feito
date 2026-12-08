@@ -30,7 +30,7 @@ export default function FreelancersPage({ searchParams }: PageProps<"/freelancer
     <main className="mx-auto grid max-w-5xl gap-6 px-4 py-10">
       <div className="grid gap-1">
         <h1 className="text-2xl font-semibold tracking-tight">Freelancers</h1>
-        <p className="text-stone-600">
+        <p className="text-muted">
           Encontre quem faz o que você precisa. As notas vêm de avaliações de contratos concluídos.
         </p>
       </div>
@@ -86,13 +86,13 @@ async function Freelancers({ searchParams }: { searchParams: PageProps<"/freelan
               <option value="4.5">4,5 ou mais</option>
             </select>
           </Field>
-          <label className="flex items-center gap-2 text-sm text-stone-700">
+          <label className="flex items-center gap-2 text-sm text-foreground-soft">
             <input
               type="checkbox"
               name="available"
               value="1"
               defaultChecked={filters.available}
-              className="size-4 rounded border-stone-300 accent-indigo-600"
+              className="size-4 rounded border-border-strong accent-primary"
             />
             Só quem está disponível agora
           </label>

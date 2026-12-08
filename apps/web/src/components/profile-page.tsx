@@ -30,14 +30,14 @@ export function ProfileHeader({
     <div className="flex items-start gap-4">
       <div
         aria-hidden
-        className="grid size-16 shrink-0 place-items-center rounded-full bg-indigo-100 text-xl font-semibold text-indigo-800"
+        className="grid size-16 shrink-0 place-items-center rounded-full bg-primary-soft text-xl font-semibold text-accent"
       >
         {initials(name)}
       </div>
       <div className="grid gap-1">
         <h1 className="text-2xl font-semibold tracking-tight">{name}</h1>
-        {title ? <p className="text-stone-800">{title}</p> : null}
-        <p className="text-sm text-stone-500">{facts.filter(Boolean).join(" · ")}</p>
+        {title ? <p className="text-foreground">{title}</p> : null}
+        <p className="text-sm text-muted">{facts.filter(Boolean).join(" · ")}</p>
       </div>
     </div>
   );
@@ -46,7 +46,7 @@ export function ProfileHeader({
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="grid gap-3">
-      <h2 className="text-sm font-semibold tracking-wide text-stone-500 uppercase">{title}</h2>
+      <h2 className="text-sm font-semibold tracking-wide text-muted uppercase">{title}</h2>
       {children}
     </section>
   );
@@ -60,13 +60,13 @@ export function ProfileSkeleton() {
   return (
     <div aria-busy className="grid gap-6">
       <div className="flex items-center gap-4">
-        <div className="size-16 animate-pulse rounded-full bg-stone-200" />
+        <div className="size-16 animate-pulse rounded-full bg-surface-strong" />
         <div className="grid gap-2">
-          <div className="h-6 w-48 animate-pulse rounded bg-stone-200" />
-          <div className="h-4 w-64 animate-pulse rounded bg-stone-200" />
+          <div className="h-6 w-48 animate-pulse rounded bg-surface-strong" />
+          <div className="h-4 w-64 animate-pulse rounded bg-surface-strong" />
         </div>
       </div>
-      <div className="h-32 animate-pulse rounded-2xl bg-stone-200/70" />
+      <div className="h-32 animate-pulse rounded-2xl bg-surface-strong" />
     </div>
   );
 }
@@ -75,7 +75,7 @@ export function Unavailable() {
   return (
     <div
       role="alert"
-      className="grid gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-900"
+      className="grid gap-2 rounded-2xl border border-warning-border bg-warning-soft p-6 text-warning"
     >
       <p className="font-medium">O servidor está acordando.</p>
       <p className="text-sm">

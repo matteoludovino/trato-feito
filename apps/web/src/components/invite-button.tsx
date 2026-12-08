@@ -52,7 +52,9 @@ export function InviteButton({ freelancerId, name }: { freelancerId: string; nam
         Convidar para um projeto
       </Button>
       <Dialog open={open} onClose={() => setOpen(false)} title={`Convidar ${name.split(" ")[0]}`}>
-        <p className="text-stone-700">Abre uma conversa sobre o projeto; a proposta continua sendo dela.</p>
+        <p className="text-foreground-soft">
+          Abre uma conversa sobre o projeto; a proposta continua sendo dela.
+        </p>
         {failure ? <Notice tone="error">{failure}</Notice> : null}
         <Select label="Projeto" value={projectId} onChange={(event) => setProjectId(event.target.value)}>
           {openProjects.map((project) => (

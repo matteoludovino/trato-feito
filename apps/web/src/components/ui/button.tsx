@@ -3,10 +3,10 @@ import type { ButtonHTMLAttributes, ComponentProps } from "react";
 
 const styles = {
   primary:
-    "bg-indigo-600 text-white hover:bg-indigo-700 focus-visible:outline-indigo-600 disabled:bg-indigo-400",
+    "bg-primary text-primary-foreground hover:bg-primary-hover focus-visible:outline-ring disabled:bg-primary/60",
   secondary:
-    "border border-stone-300 bg-white text-stone-800 hover:bg-stone-100 focus-visible:outline-stone-500 disabled:text-stone-400",
-  ghost: "text-stone-700 hover:bg-stone-200/60 focus-visible:outline-stone-500",
+    "border border-border-strong bg-surface text-foreground hover:bg-surface-muted focus-visible:outline-ring disabled:text-subtle",
+  ghost: "text-foreground-soft hover:bg-surface-strong focus-visible:outline-ring",
 };
 
 const base =

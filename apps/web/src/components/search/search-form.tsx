@@ -47,14 +47,14 @@ export function FiltersPanel({ active, children }: { active: number; children: R
         aria-expanded={open}
         aria-controls="search-filters"
         onClick={() => setOpen(!open)}
-        className="flex items-center justify-between rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 shadow-xs md:hidden"
+        className="flex items-center justify-between rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm font-medium text-foreground shadow-xs md:hidden"
       >
         <span>Filtros{active > 0 ? ` (${active})` : ""}</span>
         <span aria-hidden>{open ? "▴" : "▾"}</span>
       </button>
       <div
         id="search-filters"
-        className={`${open ? "grid" : "hidden"} gap-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm md:grid`}
+        className={`${open ? "grid" : "hidden"} gap-4 rounded-2xl border border-border bg-surface p-4 shadow-sm md:grid`}
       >
         {children}
       </div>

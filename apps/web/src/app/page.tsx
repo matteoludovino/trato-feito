@@ -24,7 +24,7 @@ export default function Home() {
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
           Freelas digitais, pagos por etapa aprovada.
         </h1>
-        <p className="max-w-2xl text-lg text-stone-700">
+        <p className="max-w-2xl text-lg text-foreground-soft">
           No Trato Feito, clientes publicam projetos, freelancers propõem preço e etapas, e o dinheiro de cada
           etapa fica guardado até a entrega ser aprovada. Conversa em tempo real, avaliações duplo-cegas e
           moderação.
@@ -45,11 +45,11 @@ export default function Home() {
         {STEPS.map((step, index) => (
           <li
             key={step.title}
-            className="grid content-start gap-1.5 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"
+            className="grid content-start gap-1.5 rounded-2xl border border-border bg-surface p-5 shadow-sm"
           >
-            <span className="text-sm font-semibold text-indigo-700">{index + 1}</span>
-            <h2 className="font-semibold text-stone-900">{step.title}</h2>
-            <p className="text-sm text-stone-600">{step.text}</p>
+            <span className="text-sm font-semibold text-accent">{index + 1}</span>
+            <h2 className="font-semibold text-foreground">{step.title}</h2>
+            <p className="text-sm text-muted">{step.text}</p>
           </li>
         ))}
       </ol>

@@ -16,7 +16,7 @@ export function DemoInbox() {
         <main className="mx-auto grid max-w-3xl gap-6 px-4 py-10 [&>*]:min-w-0">
           <div className="grid gap-1">
             <h1 className="text-2xl font-semibold tracking-tight">E-mails da demo</h1>
-            <p className="text-stone-600">
+            <p className="text-muted">
               O que as três pessoas da sua demonstração receberiam por e-mail. Nada sai daqui.
             </p>
           </div>
@@ -34,10 +34,10 @@ function Inbox() {
     refetchInterval: 10_000,
   });
   if (error) return <Notice tone="error">Não foi possível carregar os e-mails.</Notice>;
-  if (!data) return <div aria-busy className="h-40 animate-pulse rounded-2xl bg-stone-200/70" />;
+  if (!data) return <div aria-busy className="h-40 animate-pulse rounded-2xl bg-surface-strong" />;
   if (data.length === 0)
     return (
-      <p className="rounded-2xl border border-dashed border-stone-300 p-8 text-center text-stone-600">
+      <p className="rounded-2xl border border-dashed border-border-strong p-8 text-center text-muted">
         Nenhum e-mail ainda.
       </p>
     );
@@ -45,14 +45,14 @@ function Inbox() {
     <ul className="grid gap-2">
       {data.map((email) => (
         <li key={email.id} className="min-w-0">
-          <details className="group rounded-2xl border border-stone-200 bg-white shadow-sm">
+          <details className="group rounded-2xl border border-border bg-surface shadow-sm">
             <summary className="grid cursor-pointer gap-0.5 px-4 py-3 marker:content-none">
-              <span className="font-medium text-stone-900 group-open:text-indigo-700">{email.subject}</span>
-              <span className="text-sm text-stone-500">
+              <span className="font-medium text-foreground group-open:text-accent">{email.subject}</span>
+              <span className="text-sm text-muted">
                 Para {email.to} · {ago(email.createdAt)}
               </span>
             </summary>
-            <div className="border-t border-stone-100 px-4 py-3 text-sm whitespace-pre-wrap text-stone-800 [overflow-wrap:anywhere]">
+            <div className="border-t border-border px-4 py-3 text-sm whitespace-pre-wrap text-foreground [overflow-wrap:anywhere]">
               <Linked text={email.text} />
             </div>
           </details>
@@ -69,7 +69,7 @@ function Linked({ text }: { text: string }) {
     <>
       {parts.map((part, index) =>
         /^https?:\/\//.test(part) ? (
-          <a key={index} href={part} className="text-indigo-700 underline-offset-2 hover:underline">
+          <a key={index} href={part} className="text-accent underline-offset-2 hover:underline">
             {part}
           </a>
         ) : (

@@ -77,7 +77,7 @@ function Screen({ id }: { id: string }) {
   if (!data) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-10">
-        <div aria-busy className="h-64 animate-pulse rounded-2xl bg-stone-200/70" />
+        <div aria-busy className="h-64 animate-pulse rounded-2xl bg-surface-strong" />
       </main>
     );
   }
@@ -106,49 +106,49 @@ function Screen({ id }: { id: string }) {
   return (
     <main className="mx-auto grid max-w-3xl gap-6 px-4 py-10">
       <div className="grid gap-1">
-        <Link href="/admin" className="text-sm text-stone-600 hover:underline">
+        <Link href="/admin" className="text-sm text-muted hover:underline">
           ← Administração
         </Link>
         <h1 className="text-2xl font-semibold tracking-tight">
           {REPORT_TARGET_LABELS[data.targetType]}: {data.target.label}
         </h1>
-        <p className="text-sm text-stone-500">
+        <p className="text-sm text-muted">
           {REPORT_STATUS_LABELS[data.status]}
           {data.resolution ? ` · ${LABELS[data.resolution]}` : ""}
           {data.resolvedAt ? ` em ${dateTime(data.resolvedAt)}` : ""}
         </p>
       </div>
       {failure ? <Notice tone="error">{failure}</Notice> : null}
-      <section className="grid gap-2 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-        <h2 className="text-sm font-medium text-stone-500">Denúncia</h2>
-        <p className="font-medium text-red-800">{REPORT_REASON_LABELS[data.reason]}</p>
-        {data.details ? <p className="text-stone-800">“{data.details}”</p> : null}
-        <p className="text-sm text-stone-500">
+      <section className="grid gap-2 rounded-2xl border border-border bg-surface p-5 shadow-sm">
+        <h2 className="text-sm font-medium text-muted">Denúncia</h2>
+        <p className="font-medium text-danger">{REPORT_REASON_LABELS[data.reason]}</p>
+        {data.details ? <p className="text-foreground">“{data.details}”</p> : null}
+        <p className="text-sm text-muted">
           {data.reporter ? `Por ${data.reporter.name}` : "Detectado automaticamente"} em{" "}
           {dateTime(data.createdAt)}
           {data.sameTarget > 0 ? ` · mais ${data.sameTarget} denúncia(s) aberta(s) sobre isto` : ""}
         </p>
       </section>
-      <section className="grid gap-2 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-        <h2 className="text-sm font-medium text-stone-500">Conteúdo denunciado</h2>
-        <p className="whitespace-pre-wrap text-stone-900">{data.content ?? "(sem texto)"}</p>
+      <section className="grid gap-2 rounded-2xl border border-border bg-surface p-5 shadow-sm">
+        <h2 className="text-sm font-medium text-muted">Conteúdo denunciado</h2>
+        <p className="whitespace-pre-wrap text-foreground">{data.content ?? "(sem texto)"}</p>
         {data.contactFlags.length > 0 ? (
-          <p className="text-sm text-amber-900">Contato detectado: {data.contactFlags.join(", ")}</p>
+          <p className="text-sm text-warning">Contato detectado: {data.contactFlags.join(", ")}</p>
         ) : null}
-        <p className="text-sm text-stone-500">
+        <p className="text-sm text-muted">
           Autor: {data.target.author.name}
           {data.target.author.suspended ? " (suspenso)" : ""}
           {data.target.hidden ? " · conteúdo oculto" : ""}
           {data.target.url ? (
             <>
               {" · "}
-              <Link href={data.target.url} className="text-indigo-700 hover:underline">
+              <Link href={data.target.url} className="text-accent hover:underline">
                 ver no site
               </Link>
             </>
           ) : null}
         </p>
-        <p className="text-xs text-stone-500">Abrir esta denúncia ficou no registro de auditoria.</p>
+        <p className="text-xs text-muted">Abrir esta denúncia ficou no registro de auditoria.</p>
       </section>
       {data.status === "open" ? (
         <section className="grid gap-3">
@@ -169,7 +169,7 @@ function Screen({ id }: { id: string }) {
         </section>
       ) : (
         <section className="flex flex-wrap items-center gap-3">
-          {data.note ? <p className="text-sm text-stone-700">Nota: “{data.note}”</p> : null}
+          {data.note ? <p className="text-sm text-foreground-soft">Nota: “{data.note}”</p> : null}
           <Button variant="secondary" busy={busy} onClick={() => run(`/admin/reports/${id}/reopen`)}>
             Desfazer decisão
           </Button>
@@ -182,7 +182,7 @@ function Screen({ id }: { id: string }) {
       >
         {action ? (
           <>
-            <p className="text-stone-700">{ACTIONS[action].confirm}</p>
+            <p className="text-foreground-soft">{ACTIONS[action].confirm}</p>
             <div className="flex flex-wrap justify-end gap-2">
               <Button variant="ghost" onClick={() => setAction(null)}>
                 Voltar

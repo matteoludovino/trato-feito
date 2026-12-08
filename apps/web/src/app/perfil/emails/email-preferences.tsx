@@ -16,11 +16,11 @@ export function EmailPreferencesForm() {
       {() => (
         <main className="mx-auto grid max-w-2xl gap-6 px-4 py-10">
           <div className="grid gap-1">
-            <Link href="/perfil/editar" className="text-sm text-stone-600 hover:underline">
+            <Link href="/perfil/editar" className="text-sm text-muted hover:underline">
               ← Seu perfil
             </Link>
             <h1 className="text-2xl font-semibold tracking-tight">Preferências de e-mail</h1>
-            <p className="text-stone-600">
+            <p className="text-muted">
               Escolha o que chega na sua caixa de entrada. Tudo continua aparecendo aqui no Trato Feito.
               E-mails da sua conta (confirmação, troca de senha) e avisos da moderação sempre são enviados.
             </p>
@@ -42,7 +42,7 @@ function Choices() {
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ tone: "success" | "error"; text: string } | null>(null);
   if (error) return <Notice tone="error">Não foi possível carregar suas preferências.</Notice>;
-  if (!data) return <div aria-busy className="h-64 animate-pulse rounded-2xl bg-stone-200/70" />;
+  if (!data) return <div aria-busy className="h-64 animate-pulse rounded-2xl bg-surface-strong" />;
   const values = draft ?? data;
 
   async function save() {
@@ -64,7 +64,7 @@ function Choices() {
   }
 
   return (
-    <div className="grid gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+    <div className="grid gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm">
       {result ? <Notice tone={result.tone}>{result.text}</Notice> : null}
       <fieldset className="grid gap-4">
         <legend className="sr-only">Receber e-mails de</legend>
@@ -77,11 +77,11 @@ function Choices() {
                 setResult(null);
                 setDraft({ ...values, [category]: event.target.checked });
               }}
-              className="mt-1 size-4 shrink-0 accent-indigo-600"
+              className="mt-1 size-4 shrink-0 accent-primary"
             />
             <span className="grid gap-0.5">
-              <span className="font-medium text-stone-900">{EMAIL_CATEGORY_LABELS[category].label}</span>
-              <span className="text-sm text-stone-600">{EMAIL_CATEGORY_LABELS[category].description}</span>
+              <span className="font-medium text-foreground">{EMAIL_CATEGORY_LABELS[category].label}</span>
+              <span className="text-sm text-muted">{EMAIL_CATEGORY_LABELS[category].description}</span>
             </span>
           </label>
         ))}

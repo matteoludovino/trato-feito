@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
 const tones = {
-  error: "border-red-200 bg-red-50 text-red-800",
-  success: "border-emerald-200 bg-emerald-50 text-emerald-900",
-  info: "border-indigo-200 bg-indigo-50 text-indigo-900",
+  error: "border-danger-border bg-danger-soft text-danger",
+  success: "border-success-border bg-success-soft text-success",
+  info: "border-primary-border bg-primary-soft text-foreground",
 };
 
 /**

@@ -11,7 +11,7 @@ import { Notice } from "@/components/ui/notice";
 import { api, ApiFailure } from "@/lib/api";
 import { useMe } from "@/lib/session";
 
-const card = "grid gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm";
+const card = "grid gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm";
 
 /** The side panel for anyone but the owner: sign in, send a proposal, or follow the one sent. */
 export function FreelancerPanel({ project }: { project: ProjectDetail }) {
@@ -36,13 +36,13 @@ export function FreelancerPanel({ project }: { project: ProjectDetail }) {
     }
   }
 
-  if (isPending) return <div aria-busy className="h-40 animate-pulse rounded-2xl bg-stone-200/70" />;
+  if (isPending) return <div aria-busy className="h-40 animate-pulse rounded-2xl bg-surface-strong" />;
 
   if (!me) {
     return open ? (
       <div className={card}>
         <p className="font-medium">Quer este trabalho?</p>
-        <p className="text-sm text-stone-600">Entre ou crie uma conta para enviar sua proposta.</p>
+        <p className="text-sm text-muted">Entre ou crie uma conta para enviar sua proposta.</p>
         <ButtonLink href={`/entrar?next=${encodeURIComponent(`/projetos/${project.id}`)}`}>
           Entrar para propor
         </ButtonLink>
@@ -79,7 +79,7 @@ export function FreelancerPanel({ project }: { project: ProjectDetail }) {
           </div>
         ) : null}
         {proposal.status === "accepted" ? (
-          <p className="text-sm text-emerald-800">
+          <p className="text-sm text-success">
             O cliente aceitou: o contrato foi criado com as suas etapas.{" "}
             {project.contractId ? (
               <Link href={`/contratos/${project.contractId}`} className="font-medium underline">
@@ -98,9 +98,7 @@ export function FreelancerPanel({ project }: { project: ProjectDetail }) {
     return (
       <div className={card}>
         <p className="font-medium">Quer este trabalho?</p>
-        <p className="text-sm text-stone-600">
-          Para enviar propostas, monte antes o seu perfil de freelancer.
-        </p>
+        <p className="text-sm text-muted">Para enviar propostas, monte antes o seu perfil de freelancer.</p>
         <ButtonLink href="/perfil/editar#freelancer">Criar perfil de freelancer</ButtonLink>
       </div>
     );

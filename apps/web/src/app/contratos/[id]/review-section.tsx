@@ -48,16 +48,16 @@ export function ReviewSection({ contract }: { contract: ContractView }) {
 
   return (
     <section aria-labelledby="reviews-heading" className="grid gap-4">
-      <h2 id="reviews-heading" className="text-sm font-semibold tracking-wide text-stone-500 uppercase">
+      <h2 id="reviews-heading" className="text-sm font-semibold tracking-wide text-muted uppercase">
         Avaliações
       </h2>
       {data.canReview ? (
         <form
           onSubmit={submit}
           noValidate
-          className="grid gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"
+          className="grid gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm"
         >
-          <p className="text-stone-700">
+          <p className="text-foreground-soft">
             Como foi trabalhar com <strong>{other.name}</strong>? Sua avaliação só aparece quando os dois
             avaliarem
             {data.closesAt ? `, ou em ${dateTime(data.closesAt)}` : ""}; depois de enviada, não dá para mudar.
@@ -91,23 +91,23 @@ export function ReviewSection({ contract }: { contract: ContractView }) {
       ) : null}
       {data.mine ? (
         <div className="grid gap-2">
-          <p className="text-sm font-medium text-stone-600">Sua avaliação de {other.name}</p>
+          <p className="text-sm font-medium text-muted">Sua avaliação de {other.name}</p>
           <ReviewItem review={data.mine} />
         </div>
       ) : null}
       {data.theirs ? (
         <div className="grid gap-2">
-          <p className="text-sm font-medium text-stone-600">O que {other.name} disse sobre você</p>
+          <p className="text-sm font-medium text-muted">O que {other.name} disse sobre você</p>
           <ReviewItem review={data.theirs} />
         </div>
       ) : data.mine ? (
-        <p className="text-sm text-stone-600">
+        <p className="text-sm text-muted">
           {data.theirsWaiting
             ? "A avaliação do outro lado aparece em instantes."
             : `A avaliação de ${other.name.split(" ")[0]} aparece quando ela for enviada ou quando o prazo terminar${data.closesAt ? ` (${dateTime(data.closesAt)})` : ""}.`}
         </p>
       ) : !data.canReview && !data.mine ? (
-        <p className="text-sm text-stone-600">O prazo para avaliar este contrato terminou.</p>
+        <p className="text-sm text-muted">O prazo para avaliar este contrato terminou.</p>
       ) : null}
     </section>
   );

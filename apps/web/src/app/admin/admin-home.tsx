@@ -33,7 +33,7 @@ export function AdminHome() {
         <main className="mx-auto grid max-w-5xl gap-6 px-4 py-10">
           <div className="grid gap-1">
             <h1 className="text-2xl font-semibold tracking-tight">Administração</h1>
-            <p className="text-stone-600">
+            <p className="text-muted">
               {me.demo
                 ? "Você modera só o que foi criado nesta demonstração."
                 : "Denúncias, disputas e o registro de tudo o que a administração fez."}
@@ -67,7 +67,7 @@ function Tabs() {
         role="tablist"
         aria-label="Seções"
         onKeyDown={keys}
-        className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-stone-200"
+        className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-border"
       >
         {TABS.map((t) => (
           <button
@@ -79,7 +79,7 @@ function Tabs() {
             aria-controls="admin-panel"
             tabIndex={tab === t.id ? 0 : -1}
             onClick={() => setTab(t.id)}
-            className="-mb-px border-b-2 border-transparent px-3 py-2 text-sm whitespace-nowrap text-stone-600 hover:text-stone-900 aria-selected:border-indigo-600 aria-selected:font-medium aria-selected:text-indigo-700"
+            className="-mb-px border-b-2 border-transparent px-3 py-2 text-sm whitespace-nowrap text-muted hover:text-foreground aria-selected:border-primary aria-selected:font-medium aria-selected:text-accent"
           >
             {t.label}
           </button>
@@ -110,12 +110,12 @@ function LedgerHealth() {
 }
 
 function Loading() {
-  return <div aria-busy className="h-32 animate-pulse rounded-2xl bg-stone-200/70" />;
+  return <div aria-busy className="h-32 animate-pulse rounded-2xl bg-surface-strong" />;
 }
 
 function Empty({ children }: { children: string }) {
   return (
-    <p className="rounded-2xl border border-dashed border-stone-300 p-8 text-center text-stone-600">
+    <p className="rounded-2xl border border-dashed border-border-strong p-8 text-center text-muted">
       {children}
     </p>
   );
@@ -140,31 +140,31 @@ function Reports({ status }: { status: "open" | "closed" }) {
     <ul className="grid gap-3">
       {data.map((report) => (
         <li key={report.id}>
-          <article className="grid gap-2 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+          <article className="grid gap-2 rounded-2xl border border-border bg-surface p-4 shadow-sm">
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="rounded-full bg-stone-100 px-2 py-0.5 font-medium text-stone-700">
+              <span className="rounded-full bg-surface-muted px-2 py-0.5 font-medium text-foreground-soft">
                 {REPORT_TARGET_LABELS[report.targetType]}
               </span>
-              <span className="rounded-full bg-red-50 px-2 py-0.5 font-medium text-red-800">
+              <span className="rounded-full bg-danger-soft px-2 py-0.5 font-medium text-danger">
                 {REPORT_REASON_LABELS[report.reason]}
               </span>
               {report.target.hidden ? (
-                <span className="rounded-full bg-amber-50 px-2 py-0.5 text-amber-900">oculto</span>
+                <span className="rounded-full bg-warning-soft px-2 py-0.5 text-warning">oculto</span>
               ) : null}
               {report.target.author.suspended ? (
-                <span className="rounded-full bg-amber-50 px-2 py-0.5 text-amber-900">autor suspenso</span>
+                <span className="rounded-full bg-warning-soft px-2 py-0.5 text-warning">autor suspenso</span>
               ) : null}
               {report.sameTarget > 0 ? (
-                <span className="text-stone-500">+{report.sameTarget} outra(s) denúncia(s) disto</span>
+                <span className="text-muted">+{report.sameTarget} outra(s) denúncia(s) disto</span>
               ) : null}
             </div>
-            <h2 className="font-semibold text-stone-900">
-              <Link href={`/admin/denuncias/${report.id}`} className="hover:text-indigo-700 hover:underline">
+            <h2 className="font-semibold text-foreground">
+              <Link href={`/admin/denuncias/${report.id}`} className="hover:text-accent hover:underline">
                 {report.target.label}
               </Link>
             </h2>
-            {report.details ? <p className="text-sm text-stone-700">“{report.details}”</p> : null}
-            <p className="text-sm text-stone-500">
+            {report.details ? <p className="text-sm text-foreground-soft">“{report.details}”</p> : null}
+            <p className="text-sm text-muted">
               {report.reporter ? `Denunciado por ${report.reporter.name}` : "Detectado automaticamente"} ·{" "}
               {ago(report.createdAt)} · autor: {report.target.author.name}
               {report.resolution ? ` · ${RESOLUTION[report.resolution]}` : ""}
@@ -213,22 +213,22 @@ function Disputes() {
       <ul className="grid gap-3">
         {data.map((dispute) => (
           <li key={dispute.milestoneId}>
-            <article className="grid gap-2 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-              <h2 className="font-semibold text-stone-900">
+            <article className="grid gap-2 rounded-2xl border border-border bg-surface p-4 shadow-sm">
+              <h2 className="font-semibold text-foreground">
                 Etapa “{dispute.title}” · {money(dispute.amountCents)}
               </h2>
-              <p className="text-sm text-stone-600">
-                <Link href={`/contratos/${dispute.contract.id}`} className="text-indigo-700 hover:underline">
+              <p className="text-sm text-muted">
+                <Link href={`/contratos/${dispute.contract.id}`} className="text-accent hover:underline">
                   {dispute.contract.project.title}
                 </Link>{" "}
                 · cliente {dispute.client.name} · freelancer {dispute.freelancer.name}
               </p>
               {dispute.reason ? (
-                <p className="text-sm text-stone-800">
+                <p className="text-sm text-foreground">
                   {dispute.disputedBy.name}: “{dispute.reason}”
                 </p>
               ) : null}
-              <p className="text-xs text-stone-500">Aberta {ago(dispute.disputedAt)}</p>
+              <p className="text-xs text-muted">Aberta {ago(dispute.disputedAt)}</p>
               <div className="flex flex-wrap gap-2">
                 <Button variant="secondary" onClick={() => setDeciding({ dispute, outcome: "release" })}>
                   Liberar para o freelancer
@@ -249,7 +249,7 @@ function Disputes() {
         {deciding ? (
           <>
             {failure ? <Notice tone="error">{failure}</Notice> : null}
-            <p className="text-stone-700">
+            <p className="text-foreground-soft">
               {deciding.outcome === "release"
                 ? `${money(deciding.dispute.amountCents)} vão para ${deciding.dispute.freelancer.name} (menos a taxa).`
                 : `${money(deciding.dispute.amountCents)} voltam para ${deciding.dispute.client.name}.`}{" "}
@@ -287,16 +287,16 @@ function AuditLog() {
   if (!data) return <Loading />;
   if (data.length === 0) return <Empty>Nada registrado ainda.</Empty>;
   return (
-    <ol className="grid divide-y divide-stone-200 rounded-2xl border border-stone-200 bg-white shadow-sm">
+    <ol className="grid divide-y divide-border rounded-2xl border border-border bg-surface shadow-sm">
       {data.map((entry) => (
         <li key={entry.id} className="grid gap-0.5 px-4 py-3 text-sm sm:grid-cols-[11rem_1fr]">
-          <time dateTime={entry.createdAt} className="text-stone-500">
+          <time dateTime={entry.createdAt} className="text-muted">
             {dateTime(entry.createdAt)}
           </time>
-          <p className="text-stone-800">
+          <p className="text-foreground">
             <span className="font-medium">{entry.actor.name}</span>{" "}
             {(AUDIT_ACTION_LABELS[entry.action] ?? entry.action).toLowerCase()}
-            <span className="text-stone-500">
+            <span className="text-muted">
               {" "}
               · {TARGET_NAMES[entry.targetType] ?? entry.targetType}
               {typeof entry.details["note"] === "string" ? ` · “${entry.details["note"]}”` : ""}

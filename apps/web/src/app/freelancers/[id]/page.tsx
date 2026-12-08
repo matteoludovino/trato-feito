@@ -56,23 +56,23 @@ async function Freelancer({ params }: { params: PageProps<"/freelancers/[id]">["
         ]}
       />
       <InviteButton freelancerId={profile.id} name={profile.name} />
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-stone-200 bg-white p-4 text-sm shadow-sm">
-        <span className="font-medium text-stone-900">
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-surface p-4 text-sm shadow-sm">
+        <span className="font-medium text-foreground">
           <Budget cents={profile.minBudgetCents} />
         </span>
         <span
-          className={`rounded-full px-2.5 py-0.5 font-medium ${profile.available ? "bg-emerald-50 text-emerald-800" : "bg-stone-100 text-stone-600"}`}
+          className={`rounded-full px-2.5 py-0.5 font-medium ${profile.available ? "bg-success-soft text-success" : "bg-surface-muted text-muted"}`}
         >
           {profile.available ? "Disponível para novos projetos" : "Agenda cheia no momento"}
         </span>
       </div>
       <Section title="Sobre">
-        <p className="leading-relaxed whitespace-pre-line text-stone-800">{profile.bio}</p>
+        <p className="leading-relaxed whitespace-pre-line text-foreground">{profile.bio}</p>
       </Section>
       <Section title="Habilidades">
         <ul className="flex flex-wrap gap-1.5">
           {profile.skills.map((skill) => (
-            <li key={skill} className="rounded-full bg-stone-100 px-3 py-1 text-sm text-stone-700">
+            <li key={skill} className="rounded-full bg-surface-muted px-3 py-1 text-sm text-foreground-soft">
               {skillLabel(skill)}
             </li>
           ))}

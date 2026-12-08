@@ -123,15 +123,15 @@ export function ProposalForm({
         className="max-w-40"
       />
       <fieldset className="grid gap-3">
-        <legend className="mb-1 text-sm font-medium text-stone-800">Etapas e valores</legend>
-        <p className="text-sm text-stone-500">
+        <legend className="mb-1 text-sm font-medium text-foreground">Etapas e valores</legend>
+        <p className="text-sm text-muted">
           Cada etapa é paga quando o cliente aprovar a entrega dela. O preço da proposta é a soma das etapas.
         </p>
         <ol className="grid gap-3">
           {rows.map((r, index) => (
             <li
               key={r.key}
-              className="grid gap-3 rounded-xl border border-stone-200 p-3 @md:grid-cols-[1fr_9rem_auto] @md:items-start"
+              className="grid gap-3 rounded-xl border border-border p-3 @md:grid-cols-[1fr_9rem_auto] @md:items-start"
             >
               <TextField
                 label={`Etapa ${index + 1}`}
@@ -171,11 +171,11 @@ export function ProposalForm({
           </Button>
         ) : null}
       </fieldset>
-      <div className="grid gap-1 rounded-xl bg-stone-50 p-4" aria-live="polite">
-        <p className="text-sm text-stone-600">Preço total da proposta</p>
-        <p className="text-xl font-semibold">{total === null ? "—" : money(total)}</p>
+      <div className="grid gap-1 rounded-xl bg-background p-4" aria-live="polite">
+        <p className="text-sm text-muted">Preço total da proposta</p>
+        <p className="text-xl font-semibold tabular-nums">{total === null ? "—" : money(total)}</p>
         {outside ? (
-          <p className="text-sm text-amber-800">
+          <p className="text-sm text-warning">
             Fora do orçamento do cliente ({budget(budgetMinCents, budgetMaxCents)}). Você pode enviar mesmo
             assim.
           </p>

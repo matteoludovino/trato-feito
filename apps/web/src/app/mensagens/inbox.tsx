@@ -11,7 +11,7 @@ export function Inbox() {
           <h1 className="text-2xl font-semibold tracking-tight">Mensagens</h1>
           <div className="grid gap-6 md:grid-cols-[20rem_1fr]">
             <ConversationList />
-            <p className="hidden self-center text-center text-stone-500 md:block">Escolha uma conversa.</p>
+            <p className="hidden self-center text-center text-muted md:block">Escolha uma conversa.</p>
           </div>
         </main>
       )}

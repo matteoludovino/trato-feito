@@ -22,10 +22,10 @@ export function ResendVerification({ email }: { email: string }) {
   }
 
   return (
-    <div className="grid gap-2 text-sm text-stone-600">
+    <div className="grid gap-2 text-sm text-muted">
       <p>Não chegou? Veja a caixa de spam ou peça outro link.</p>
       {state === "sent" ? (
-        <p role="status" className="font-medium text-emerald-800">
+        <p role="status" className="font-medium text-success">
           Pronto: se houver uma conta esperando confirmação, um novo link está a caminho.
         </p>
       ) : (
@@ -34,7 +34,7 @@ export function ResendVerification({ email }: { email: string }) {
         </Button>
       )}
       {failure ? (
-        <p role="alert" className="text-red-700">
+        <p role="alert" className="text-danger">
           {failure}
         </p>
       ) : null}

@@ -71,7 +71,7 @@ export function ProjectForm({ project }: { project?: ProjectDetail }) {
     <form
       onSubmit={(event) => submit(event, project ? "save" : "publish")}
       noValidate
-      className="grid gap-5 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm"
+      className="grid gap-5 rounded-2xl border border-border bg-surface p-6 shadow-sm"
     >
       {failure ? <Notice tone="error">{failure}</Notice> : null}
       <TextField
@@ -109,7 +109,7 @@ export function ProjectForm({ project }: { project?: ProjectDetail }) {
         max={8}
       />
       <fieldset className="grid gap-2">
-        <legend className="mb-1.5 text-sm font-medium text-stone-800">Orçamento (preço fechado)</legend>
+        <legend className="mb-1.5 text-sm font-medium text-foreground">Orçamento (preço fechado)</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           <MoneyField
             label="De (R$)"

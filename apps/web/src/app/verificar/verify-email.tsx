@@ -46,13 +46,13 @@ export function VerifyEmail() {
       {failure ? (
         <>
           <Notice tone="error">{failure}</Notice>
-          <p className="text-sm text-stone-600">
+          <p className="text-sm text-muted">
             Para receber um novo link, <TextLink href="/entrar">entre com seu e-mail e senha</TextLink>: se a
             conta ainda não estiver confirmada, você poderá pedir outro.
           </p>
         </>
       ) : (
-        <p role="status" className="text-stone-700">
+        <p role="status" className="text-foreground-soft">
           Confirmando seu e-mail…
         </p>
       )}

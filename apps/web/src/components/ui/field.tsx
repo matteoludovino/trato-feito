@@ -1,7 +1,7 @@
 import { useId, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from "react";
 
 const control =
-  "w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-stone-900 shadow-xs outline-none transition placeholder:text-stone-400 focus:border-indigo-500 focus:ring-3 focus:ring-indigo-500/20 aria-invalid:border-red-500 aria-invalid:focus:ring-red-500/20 disabled:bg-stone-100";
+  "w-full rounded-lg border border-border-strong bg-surface px-3 py-2 text-foreground shadow-xs outline-none transition placeholder:text-muted focus:border-ring focus:ring-3 focus:ring-ring/20 aria-invalid:border-danger aria-invalid:focus:ring-danger/20 disabled:bg-surface-muted";
 
 interface Common {
   label: string;
@@ -12,16 +12,16 @@ interface Common {
 function Frame({ id, label, error, hint, children }: Common & { id: string; children: ReactNode }) {
   return (
     <div className="grid content-start gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-stone-800">
+      <label htmlFor={id} className="text-sm font-medium text-foreground">
         {label}
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} className="text-sm text-red-700">
+        <p id={`${id}-error`} className="text-sm text-danger">
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className="text-sm text-stone-500">
+        <p id={`${id}-hint`} className="text-sm text-muted">
           {hint}
         </p>
       ) : null}

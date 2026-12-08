@@ -50,7 +50,7 @@ export function Unsubscribe() {
     return (
       <AuthCard title="Link incompleto">
         <Notice tone="error">Abra o link de novo pelo e-mail, sem cortar o final.</Notice>
-        <p className="text-sm text-stone-600">
+        <p className="text-sm text-muted">
           Ou ajuste tudo em <TextLink href="/perfil/emails">preferências de e-mail</TextLink>.
         </p>
       </AuthCard>
@@ -70,13 +70,13 @@ export function Unsubscribe() {
         <Notice tone="success">Tudo certo: você volta a receber e-mails de {label}.</Notice>
       ) : (
         <>
-          <p className="text-stone-700">Parar de receber e-mails de {label}?</p>
+          <p className="text-foreground-soft">Parar de receber e-mails de {label}?</p>
           <Button busy={busy} onClick={() => act("/email/unsubscribe", "out")}>
             Descadastrar
           </Button>
         </>
       )}
-      <p className="text-sm text-stone-600">
+      <p className="text-sm text-muted">
         Outras escolhas em <TextLink href="/perfil/emails">preferências de e-mail</TextLink> (pede para
         entrar).
       </p>

@@ -80,7 +80,7 @@ export function ReportButton({
       <button
         type="button"
         onClick={start}
-        className={`text-sm text-stone-500 underline-offset-2 hover:text-red-700 hover:underline ${className}`}
+        className={`text-sm text-muted underline-offset-2 hover:text-danger hover:underline ${className}`}
       >
         {label ?? `Denunciar ${WHAT[targetType]}`}
       </button>
@@ -96,16 +96,16 @@ export function ReportButton({
           <>
             {failure ? <Notice tone="error">{failure}</Notice> : null}
             <fieldset className="grid gap-2">
-              <legend className="mb-1 text-sm font-medium text-stone-800">Motivo</legend>
+              <legend className="mb-1 text-sm font-medium text-foreground">Motivo</legend>
               {REPORT_REASONS.map((option) => (
-                <label key={option} className="flex items-center gap-2 text-sm text-stone-700">
+                <label key={option} className="flex items-center gap-2 text-sm text-foreground-soft">
                   <input
                     type="radio"
                     name={name}
                     value={option}
                     checked={reason === option}
                     onChange={() => setReason(option)}
-                    className="size-4 accent-indigo-600"
+                    className="size-4 accent-primary"
                   />
                   {REPORT_REASON_LABELS[option]}
                 </label>

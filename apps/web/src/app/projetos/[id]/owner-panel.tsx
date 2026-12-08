@@ -50,7 +50,7 @@ export function OwnerPanel({
 
   return (
     <section className="grid gap-4" aria-labelledby="owner-heading">
-      <h2 id="owner-heading" className="text-sm font-semibold tracking-wide text-stone-500 uppercase">
+      <h2 id="owner-heading" className="text-sm font-semibold tracking-wide text-muted uppercase">
         {project.status === "draft" ? "Rascunho" : `Propostas (${proposals?.length ?? 0})`}
       </h2>
       {failure ? <Notice tone="error">{failure}</Notice> : null}
@@ -73,7 +73,7 @@ export function OwnerPanel({
         </div>
       ) : null}
       {project.status !== "draft" && proposals?.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-stone-300 p-6 text-center text-stone-600">
+        <p className="rounded-2xl border border-dashed border-border-strong p-6 text-center text-muted">
           Nenhuma proposta ainda. Freelancers costumam responder nos primeiros dias.
         </p>
       ) : null}
@@ -83,16 +83,16 @@ export function OwnerPanel({
       {proposals?.map((proposal) => (
         <article
           key={proposal.id}
-          className="grid gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"
+          className="grid gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm"
         >
           <header className="flex flex-wrap items-start justify-between gap-2">
             <div>
               <h3 className="font-semibold">
-                <Link href={`/freelancers/${proposal.freelancer.id}`} className="hover:text-indigo-700">
+                <Link href={`/freelancers/${proposal.freelancer.id}`} className="hover:text-accent">
                   {proposal.freelancer.name}
                 </Link>
               </h3>
-              <p className="text-sm text-stone-500">
+              <p className="text-sm text-muted">
                 {proposal.freelancer.headline ? `${proposal.freelancer.headline} · ` : ""}enviada{" "}
                 {ago(proposal.submittedAt)}
               </p>
@@ -123,7 +123,7 @@ export function OwnerPanel({
       <Dialog open={accepting !== null} onClose={() => setAccepting(null)} title="Aceitar esta proposta?">
         {accepting ? (
           <>
-            <p className="text-stone-700">
+            <p className="text-foreground-soft">
               Você vai contratar <strong>{accepting.freelancer.name}</strong> por{" "}
               <strong>{money(accepting.priceCents)}</strong>, em{" "}
               {plural(accepting.milestones.length, "etapa", "etapas")}.
@@ -131,7 +131,7 @@ export function OwnerPanel({
                 ? ` ${pending.length - 1 === 1 ? "A outra proposta será recusada" : `As outras ${pending.length - 1} propostas serão recusadas`}.`
                 : ""}
             </p>
-            <p className="text-sm text-stone-600">
+            <p className="text-sm text-muted">
               Nada é cobrado agora: você deposita cada etapa antes de o trabalho dela começar, e o valor só
               vai para o freelancer quando você aprovar a entrega.
             </p>
@@ -153,7 +153,7 @@ export function OwnerPanel({
       </Dialog>
 
       <Dialog open={closing} onClose={() => setClosing(false)} title="Encerrar sem contratar?">
-        <p className="text-stone-700">
+        <p className="text-foreground-soft">
           O projeto sai da lista
           {pending.length > 0
             ? ` e ${plural(pending.length, "proposta pendente será recusada", "propostas pendentes serão recusadas")}`

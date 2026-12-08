@@ -19,5 +19,12 @@ export function moneyText(cents: number | null | undefined): string {
 }
 
 export function MoneyField(props: Omit<ComponentProps<typeof TextField>, "inputMode">) {
-  return <TextField inputMode="decimal" placeholder="0,00" {...props} />;
+  return (
+    <TextField
+      inputMode="decimal"
+      placeholder="0,00"
+      {...props}
+      className={`tabular-nums ${props.className ?? ""}`}
+    />
+  );
 }

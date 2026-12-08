@@ -45,7 +45,7 @@ async function Client({ params }: { params: PageProps<"/clientes/[id]">["params"
       />
       {profile.about ? (
         <Section title="Sobre">
-          <p className="leading-relaxed whitespace-pre-line text-stone-800">{profile.about}</p>
+          <p className="leading-relaxed whitespace-pre-line text-foreground">{profile.about}</p>
         </Section>
       ) : null}
       <Section title="Avaliações">

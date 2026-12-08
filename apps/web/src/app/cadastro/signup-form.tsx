@@ -43,10 +43,10 @@ export function SignupForm() {
   if (sentTo) {
     return (
       <AuthCard title="Confira seu e-mail">
-        <p className="text-stone-700">
+        <p className="text-foreground-soft">
           Enviamos um link de confirmação para{" "}
-          <strong className="font-medium text-stone-900">{sentTo}</strong>. Abra-o para entrar no Trato Feito.
-          Ele vale por 48 horas.
+          <strong className="font-medium text-foreground">{sentTo}</strong>. Abra-o para entrar no Trato
+          Feito. Ele vale por 48 horas.
         </p>
         <ResendVerification email={sentTo} />
       </AuthCard>

@@ -24,14 +24,14 @@ export function ContractScreen({ id }: { id: string }) {
 }
 
 const TONES: Record<MilestoneView["status"], string> = {
-  pending_funding: "bg-amber-50 text-amber-900",
-  funded: "bg-indigo-50 text-indigo-800",
-  submitted: "bg-sky-50 text-sky-900",
-  revision_requested: "bg-amber-50 text-amber-900",
-  disputed: "bg-red-50 text-red-800",
-  released: "bg-emerald-50 text-emerald-800",
-  refunded: "bg-stone-100 text-stone-700",
-  cancelled: "bg-stone-100 text-stone-600",
+  pending_funding: "bg-warning-soft text-warning",
+  funded: "bg-primary-soft text-accent",
+  submitted: "bg-info-soft text-info",
+  revision_requested: "bg-warning-soft text-warning",
+  disputed: "bg-danger-soft text-danger",
+  released: "bg-success-soft text-success",
+  refunded: "bg-surface-muted text-foreground-soft",
+  cancelled: "bg-surface-muted text-muted",
 };
 
 function Contract({ id }: { id: string }) {
@@ -45,7 +45,7 @@ function Contract({ id }: { id: string }) {
     retry: (count, failure) => !(failure instanceof ApiFailure && failure.status < 500) && count < 3,
   });
 
-  if (isPending) return <div aria-busy className="h-64 animate-pulse rounded-2xl bg-stone-200/70" />;
+  if (isPending) return <div aria-busy className="h-64 animate-pulse rounded-2xl bg-surface-strong" />;
   if (error || !contract) {
     return (
       <Notice tone="error">
@@ -60,15 +60,15 @@ function Contract({ id }: { id: string }) {
   return (
     <div className="grid gap-8">
       <header className="grid gap-2">
-        <p className="text-sm font-medium text-indigo-700">
+        <p className="text-sm font-medium text-accent">
           Contrato · {CONTRACT_STATUS_LABELS[contract.status]}
         </p>
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-          <Link href={`/projetos/${contract.project.id}`} className="hover:text-indigo-700">
+          <Link href={`/projetos/${contract.project.id}`} className="hover:text-accent">
             {contract.project.title}
           </Link>
         </h1>
-        <p className="text-sm text-stone-600">
+        <p className="text-sm text-muted">
           {contract.role === "admin" ? (
             <>
               {contract.client.name} (cliente) e {contract.freelancer.name} (freelancer)
@@ -78,7 +78,7 @@ function Contract({ id }: { id: string }) {
               Com{" "}
               <Link
                 href={contract.role === "client" ? `/freelancers/${other.id}` : `/clientes/${other.id}`}
-                className="font-medium text-stone-800 hover:underline"
+                className="font-medium text-foreground hover:underline"
               >
                 {other.name}
               </Link>
@@ -104,7 +104,7 @@ function Contract({ id }: { id: string }) {
       {contract.status === "completed" ? <ReviewSection contract={contract} /> : null}
 
       <section aria-labelledby="milestones-heading" className="grid gap-4">
-        <h2 id="milestones-heading" className="text-sm font-semibold tracking-wide text-stone-500 uppercase">
+        <h2 id="milestones-heading" className="text-sm font-semibold tracking-wide text-muted uppercase">
           Etapas
         </h2>
         <ol className="grid gap-4">
@@ -121,9 +121,9 @@ function Contract({ id }: { id: string }) {
 
 function Total({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-      <dt className="text-sm text-stone-500">{label}</dt>
-      <dd className="text-lg font-semibold">{value}</dd>
+    <div className="rounded-2xl border border-border bg-surface p-4 shadow-sm">
+      <dt className="text-sm text-muted">{label}</dt>
+      <dd className="text-lg font-semibold tabular-nums">{value}</dd>
     </div>
   );
 }
@@ -309,13 +309,13 @@ function Milestone({ contract, milestone }: { contract: ContractView; milestone:
   };
 
   return (
-    <article className="grid gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+    <article className="grid gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm">
       <header className="flex flex-wrap items-start justify-between gap-2">
         <div className="grid gap-0.5">
           <h3 className="font-semibold">
-            <span className="text-stone-500">{milestone.position}.</span> {milestone.title}
+            <span className="text-muted">{milestone.position}.</span> {milestone.title}
           </h3>
-          <p className="text-sm text-stone-600">
+          <p className="text-sm text-muted tabular-nums">
             {money(milestone.amountCents)}
             {role !== "client" ? ` · você recebe ${money(milestone.payoutCents)}` : ""}
           </p>
@@ -336,7 +336,7 @@ function Milestone({ contract, milestone }: { contract: ContractView; milestone:
       >
         {confirm ? (
           <>
-            <p className="text-stone-700">{confirmCopy[confirm].body}</p>
+            <p className="text-foreground-soft">{confirmCopy[confirm].body}</p>
             <div className="flex flex-wrap justify-end gap-2">
               <Button variant="ghost" onClick={() => setConfirm(null)}>
                 Voltar
@@ -410,7 +410,7 @@ function Timeline({ milestone }: { milestone: MilestoneView }) {
     items.push({
       when: "",
       text: (
-        <span className="text-sky-900">
+        <span className="text-info">
           Sem resposta, o pagamento é liberado sozinho {inTime(milestone.releaseDueAt)} (
           {dateTime(milestone.releaseDueAt)}).
         </span>
@@ -419,10 +419,10 @@ function Timeline({ milestone }: { milestone: MilestoneView }) {
   }
   if (items.length === 0) return null;
   return (
-    <ul className="grid gap-1.5 border-l-2 border-stone-200 pl-4 text-sm text-stone-700">
+    <ul className="grid gap-1.5 border-l-2 border-border pl-4 text-sm text-foreground-soft">
       {items.map((item, index) => (
         <li key={index} className="whitespace-pre-line">
-          {item.when ? <span className="text-stone-500">{dateTime(item.when)} · </span> : null}
+          {item.when ? <span className="text-muted">{dateTime(item.when)} · </span> : null}
           {item.text}
         </li>
       ))}
