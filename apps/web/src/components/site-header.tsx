@@ -7,6 +7,7 @@ import { useState } from "react";
 import { api } from "@/lib/api";
 import { setMode, useMode, type Mode } from "@/lib/mode";
 import { useMe, useSetMe } from "@/lib/session";
+import { Logo } from "./logo";
 import { Button, ButtonLink } from "./ui/button";
 
 const MODES: { mode: Mode; label: string }[] = [
@@ -35,8 +36,8 @@ export function SiteHeader() {
   return (
     <header className="border-b border-border bg-background/85 backdrop-blur">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 px-4 py-2 sm:h-14 sm:flex-nowrap sm:py-0">
-        <Link href={me ? "/painel" : "/"} className="text-lg font-semibold tracking-tight">
-          Trato Feito
+        <Link href={me ? "/painel" : "/"} aria-label="Trato Feito, página inicial" className="rounded-md">
+          <Logo />
         </Link>
         {me ? (
           <div role="group" aria-label="Modo" className="hidden rounded-lg bg-surface-muted p-0.5 sm:flex">
